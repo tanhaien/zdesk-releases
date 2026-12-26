@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ZDesk — Trợ lý AI làm việc qua Zalo, xử lý ngay trên máy tính của bạn</title>
-  <meta name="description" content="Nhắn tin và gửi file PDF, Excel trên Zalo cho Bot ZDesk. Mọi xử lý chạy ngay trên máy tính của bạn bằng OpenCode AI, bảo mật tuyệt đối và tự trả file trong vài giây." />
+  <title>ZDesk — Không cần học AI Agent. Chỉ cần biết nhắn Zalo.</title>
+  <meta name="description" content="Dành cho dân văn phòng không biết code và không có thời gian học AI Agents. Cài ZDesk trong 60 giây, gửi file PDF/Excel trên Zalo và nhận kết quả xử lý cục bộ ngay trên máy tính của bạn." />
   <style>
     :root {
       --bg: #f8fafc;
@@ -17,9 +17,13 @@
       --primary-soft: #eff6ff;
       --green: #059669;
       --green-soft: #ecfdf5;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --rose: #e11d48;
+      --rose-soft: #fff1f2;
       --zalo-bg: #e5effa;
       --zalo-me: #d4e8ff;
-      --radius: 16px;
+      --radius: 18px;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
@@ -27,16 +31,16 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.6;
+      line-height: 1.65;
       -webkit-font-smoothing: antialiased;
     }
     a { color: inherit; text-decoration: none; }
-    .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
 
     /* Nav */
     header {
       position: sticky; top: 0; z-index: 40;
-      background: rgba(255,255,255,0.88);
+      background: rgba(255,255,255,0.9);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
     }
@@ -55,63 +59,133 @@
     .nav-links a:hover { color: var(--primary); }
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      padding: 11px 20px; border-radius: 12px; font-weight: 600; font-size: 14px;
+      padding: 12px 22px; border-radius: 12px; font-weight: 700; font-size: 14.5px;
       border: 1px solid transparent; cursor: pointer; transition: all .15s ease;
     }
-    .btn-primary { background: var(--primary); color: #fff; box-shadow: 0 6px 18px rgba(37,99,235,0.22); }
+    .btn-primary { background: var(--primary); color: #fff; box-shadow: 0 8px 20px rgba(37,99,235,0.24); }
     .btn-primary:hover { background: var(--primary-hover); transform: translateY(-1px); }
     .btn-outline { background: var(--surface); color: var(--text); border-color: var(--border); }
     .btn-outline:hover { background: #f1f5f9; }
     .btn-sm { padding: 8px 14px; font-size: 13px; border-radius: 10px; }
 
     /* Hero */
-    .hero { padding: 68px 0 48px; text-align: center; }
-    .pill {
+    .hero {
+      padding: 72px 0 54px; text-align: center;
+      background: radial-gradient(circle at 50% -10%, rgba(37,99,235,0.11), transparent 55%);
+    }
+    .eyebrow {
       display: inline-flex; align-items: center; gap: 8px;
-      padding: 6px 14px; border-radius: 999px;
+      padding: 6px 15px; border-radius: 999px;
       background: var(--primary-soft); color: var(--primary);
-      font-size: 13px; font-weight: 600; border: 1px solid #bfdbfe;
-      margin-bottom: 18px;
+      font-size: 13px; font-weight: 700; border: 1px solid #bfdbfe;
+      margin-bottom: 20px;
     }
     .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); display: inline-block; }
     .hero h1 {
-      font-size: clamp(30px, 5vw, 48px); line-height: 1.18; font-weight: 800;
-      letter-spacing: -0.025em; max-width: 820px; margin: 0 auto 18px;
+      font-size: clamp(32px, 5.2vw, 52px); line-height: 1.14; font-weight: 900;
+      letter-spacing: -0.03em; max-width: 860px; margin: 0 auto 20px;
     }
-    .hero h1 span { color: var(--primary); }
-    .hero p {
+    .hero h1 span {
+      background: linear-gradient(135deg, #2563eb, #0284c7);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero-sub {
       font-size: clamp(16px, 2vw, 19px); color: var(--muted);
-      max-width: 680px; margin: 0 auto 28px;
+      max-width: 720px; margin: 0 auto 30px;
     }
-    .hero-cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-bottom: 30px; }
-    .trust-row {
-      display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 24px;
-      font-size: 13px; color: var(--muted); font-weight: 500;
+    .hero-cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-bottom: 32px; }
+    .stat-strip {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;
+      max-width: 860px; margin: 0 auto;
     }
-    .trust-row span { display: inline-flex; align-items: center; gap: 6px; }
+    @media (max-width: 760px) { .stat-strip { grid-template-columns: repeat(2, 1fr); } }
+    .stat-box {
+      background: #fff; border: 1px solid var(--border); border-radius: 14px;
+      padding: 14px 12px; box-shadow: 0 2px 8px rgba(15,23,42,0.03);
+    }
+    .stat-num { font-size: 20px; font-weight: 900; color: var(--primary); line-height: 1.2; }
+    .stat-lbl { font-size: 12.5px; color: var(--muted); margin-top: 3px; }
 
-    /* Section */
-    section { padding: 52px 0; }
-    .sec-head { text-align: center; max-width: 680px; margin: 0 auto 36px; }
-    .sec-head h2 { font-size: clamp(24px, 3.2vw, 34px); font-weight: 800; margin-bottom: 10px; letter-spacing: -0.02em; }
-    .sec-head p { color: var(--muted); font-size: 15px; }
+    /* Sections */
+    section { padding: 56px 0; }
+    .sec-head { text-align: center; max-width: 740px; margin: 0 auto 38px; }
+    .sec-tag {
+      display: inline-block; font-size: 12px; font-weight: 800; text-transform: uppercase;
+      letter-spacing: 0.06em; color: var(--primary); margin-bottom: 8px;
+    }
+    .sec-head h2 { font-size: clamp(24px, 3.4vw, 35px); font-weight: 800; margin-bottom: 12px; letter-spacing: -0.02em; line-height: 1.22; }
+    .sec-head p { color: var(--muted); font-size: 15.5px; }
+
+    /* Gap Comparison */
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    @media (max-width: 860px) { .grid-3 { grid-template-columns: 1fr; } .nav-links { display: none; } }
+
+    .cmp-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 24px; display: flex; flex-direction: column; gap: 12px;
+    }
+    .cmp-card.featured {
+      border: 2px solid var(--primary);
+      background: linear-gradient(180deg, #eff6ff 0%, #ffffff 34%);
+      box-shadow: 0 14px 36px rgba(37,99,235,0.12);
+    }
+    .cmp-badge {
+      display: inline-flex; width: fit-content; padding: 4px 10px; border-radius: 999px;
+      font-size: 12px; font-weight: 700;
+    }
+    .b-rose { background: var(--rose-soft); color: var(--rose); }
+    .b-amber { background: var(--amber-soft); color: var(--amber); }
+    .b-blue { background: var(--primary); color: #fff; }
+    .cmp-card h3 { font-size: 18px; font-weight: 800; }
+    .cmp-list { list-style: none; display: flex; flex-direction: column; gap: 9px; font-size: 14px; color: var(--muted); }
+    .cmp-card.featured .cmp-list { color: #1e293b; }
+
+    /* Why quote */
+    .insight-box {
+      margin-top: 26px; background: #0f172a; color: #f8fafc; border-radius: 18px;
+      padding: 24px 28px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px;
+    }
+    .insight-box p { max-width: 720px; font-size: 15.5px; color: #e2e8f0; }
+    .insight-box strong { color: #60a5fa; }
+
+    /* Role cards */
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 24px; display: flex; flex-direction: column; gap: 10px;
+      box-shadow: 0 4px 14px rgba(15,23,42,0.03);
+    }
+    .icon-box {
+      width: 42px; height: 42px; border-radius: 12px; background: var(--primary-soft);
+      display: grid; place-items: center; font-size: 20px;
+    }
+    .card h3 { font-size: 17px; font-weight: 800; }
+    .card p { font-size: 14px; color: var(--muted); }
+    .time-pill {
+      margin-top: auto; padding-top: 8px; font-size: 12.5px; font-weight: 700; color: var(--green);
+    }
 
     /* Interactive Demo */
     .demo-wrap {
       background: var(--surface); border: 1px solid var(--border);
       border-radius: 22px; padding: 24px; box-shadow: 0 12px 36px rgba(15,23,42,0.06);
     }
-    .scenario-tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; justify-content: center; }
+    .scenario-tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; justify-content: center; }
     .sc-btn {
       padding: 10px 16px; border-radius: 12px; border: 1px solid var(--border);
-      background: #f8fafc; font-weight: 600; font-size: 13.5px; color: var(--muted);
+      background: #f8fafc; font-weight: 700; font-size: 13.5px; color: var(--muted);
       cursor: pointer; transition: all .15s ease;
     }
     .sc-btn:hover { border-color: #93c5fd; color: var(--text); }
     .sc-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); box-shadow: 0 4px 12px rgba(37,99,235,0.22); }
 
+    .demo-banner {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px 16px; border-radius: 12px; background: var(--green-soft); border: 1px solid #a7f3d0;
+      color: #065f46; font-size: 13.5px; font-weight: 600; margin-bottom: 18px;
+    }
+
     .demo-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 20px; align-items: stretch; }
-    @media (max-width: 840px) { .demo-grid { grid-template-columns: 1fr; } .nav-links { display: none; } }
+    @media (max-width: 840px) { .demo-grid { grid-template-columns: 1fr; } }
 
     .zalo-phone {
       border: 1px solid #cbd5e1; border-radius: 18px; overflow: hidden;
@@ -121,10 +195,10 @@
       background: #0068ff; color: #fff; padding: 13px 16px;
       display: flex; align-items: center; justify-content: space-between; font-weight: 700; font-size: 14px;
     }
-    .zalo-top small { font-weight: 400; opacity: 0.88; font-size: 12px; display: block; }
+    .zalo-top small { font-weight: 400; opacity: 0.9; font-size: 12px; display: block; }
     .zalo-msgs { flex: 1; padding: 16px; display: flex; flex-direction: column; gap: 10px; overflow-y: auto; max-height: 360px; }
     .msg {
-      max-width: 85%; padding: 10px 13px; border-radius: 14px; font-size: 13.5px;
+      max-width: 86%; padding: 10px 13px; border-radius: 14px; font-size: 13.5px;
       line-height: 1.5; white-space: pre-line; animation: pop .22s ease;
       box-shadow: 0 1px 2px rgba(15,23,42,0.06);
     }
@@ -136,18 +210,16 @@
       padding: 9px 11px; border-radius: 10px; background: #f8fafc; border: 1px solid #e2e8f0;
       font-size: 12.5px; font-weight: 600; color: #0f172a;
     }
-    .file-ext {
-      padding: 4px 7px; border-radius: 6px; font-size: 11px; font-weight: 800; color: #fff;
-    }
+    .file-ext { padding: 4px 7px; border-radius: 6px; font-size: 11px; font-weight: 800; color: #fff; }
     .ext-pdf { background: #dc2626; }
     .ext-xlsx { background: #059669; }
     @keyframes pop { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
 
     .pipeline-box {
       border: 1px solid var(--border); border-radius: 18px; padding: 18px;
-      background: #f8fafc; display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+      background: #f8fafc; display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
     }
-    .pipe-title { font-size: 13px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .pipe-title { font-size: 12.5px; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
     .pipe-step {
       background: #fff; border: 1px solid var(--border); border-radius: 14px;
       padding: 13px 14px; transition: all .2s ease;
@@ -160,39 +232,39 @@
     .pipe-step.active .badge-st { background: var(--primary); color: #fff; }
     .pipe-step.done .badge-st { background: var(--green); color: #fff; }
 
-    /* Cards Grid */
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-    @media (max-width: 840px) { .grid-3 { grid-template-columns: 1fr; } }
-    .card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
-      padding: 24px; display: flex; flex-direction: column; gap: 10px;
-      box-shadow: 0 4px 14px rgba(15,23,42,0.03);
-    }
+    /* Steps */
     .step-num {
-      width: 34px; height: 34px; border-radius: 10px; background: var(--primary-soft); color: var(--primary);
+      width: 36px; height: 36px; border-radius: 11px; background: var(--primary); color: #fff;
       display: grid; place-items: center; font-weight: 800; font-size: 15px;
     }
-    .card h3 { font-size: 17px; font-weight: 700; }
-    .card p { font-size: 14px; color: var(--muted); }
 
     /* Download cards */
     .dl-card { justify-content: space-between; }
-    .dl-meta { font-size: 12.5px; color: var(--muted); margin-bottom: 12px; }
-    .dl-version { font-size: 12px; font-weight: 700; color: var(--green); background: var(--green-soft); padding: 3px 9px; border-radius: 999px; display: inline-block; width: fit-content; }
+    .dl-meta { font-size: 13px; color: var(--muted); margin: 8px 0 14px; }
+    .dl-version { font-size: 12px; font-weight: 700; color: var(--green); background: var(--green-soft); padding: 3px 10px; border-radius: 999px; display: inline-block; width: fit-content; }
 
-    /* Security highlights */
-    .sec-banner {
-      background: #0f172a; color: #f8fafc; border-radius: 22px; padding: 34px 28px;
-      display: grid; grid-template-columns: 1.2fr 1fr; gap: 24px; align-items: center;
+    /* FAQ */
+    .faq-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    @media (max-width: 820px) { .faq-grid { grid-template-columns: 1fr; } }
+    .faq-item {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 20px 22px;
     }
-    @media (max-width: 840px) { .sec-banner { grid-template-columns: 1fr; } }
-    .sec-banner h2 { font-size: 26px; margin-bottom: 10px; }
-    .sec-banner p { color: #cbd5e1; font-size: 14.5px; }
-    .sec-list { list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 14px; color: #e2e8f0; }
-    .sec-list li { display: flex; align-items: flex-start; gap: 10px; }
+    .faq-item h3 { font-size: 15.5px; font-weight: 800; margin-bottom: 8px; color: var(--text); }
+    .faq-item p { font-size: 14px; color: var(--muted); }
+
+    /* CTA bottom */
+    .cta-box {
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      color: #fff; border-radius: 24px; padding: 42px 28px; text-align: center;
+      box-shadow: 0 18px 40px rgba(37,99,235,0.22);
+    }
+    .cta-box h2 { font-size: clamp(24px, 3.5vw, 34px); font-weight: 900; margin-bottom: 12px; }
+    .cta-box p { color: #dbeafe; max-width: 640px; margin: 0 auto 24px; font-size: 15.5px; }
+    .btn-white { background: #fff; color: #1d4ed8; font-weight: 800; }
+    .btn-white:hover { background: #eff6ff; transform: translateY(-1px); }
 
     footer {
-      border-top: 1px solid var(--border); padding: 28px 0 40px; margin-top: 32px;
+      border-top: 1px solid var(--border); padding: 28px 0 42px; margin-top: 36px;
       font-size: 13.5px; color: var(--muted);
     }
     .foot-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; }
@@ -208,12 +280,13 @@
         <span>ZDesk</span>
       </a>
       <nav class="nav-links">
-        <a href="#demo">Demo trực tiếp</a>
-        <a href="#how">Cách hoạt động</a>
-        <a href="#download">Tải ứng dụng</a>
-        <a href="privacy.html">Chính sách bảo mật</a>
+        <a href="#gap">Tại sao cần ZDesk?</a>
+        <a href="#demo">Thử Demo</a>
+        <a href="#roles">Ai nên dùng?</a>
+        <a href="#download">Tải về</a>
+        <a href="#faq">Hỏi đáp</a>
       </nav>
-      <a class="btn btn-primary btn-sm" href="#download">Tải ZDesk miễn phí</a>
+      <a class="btn btn-primary btn-sm" href="#download">Tải miễn phí</a>
     </div>
   </header>
 
@@ -221,22 +294,85 @@
     <!-- Hero -->
     <section class="hero">
       <div class="container">
-        <div class="pill"><span class="dot"></span> Hoạt động ngay trong Zalo · Xử lý 100% trên máy tính của bạn</div>
-        <h1>Nhắn Zalo là xong việc.<br /><span>File ở lại trên máy bạn.</span></h1>
-        <p>
-          ZDesk biến máy tính văn phòng của bạn thành trợ lý AI chạy bằng <strong>OpenCode</strong>.
-          Chỉ cần gửi PDF, Excel hay lời nhắn cho Bot Zalo — kết quả được xử lý cục bộ trong thư mục <code>TroLyViec</code> và trả ngay về Zalo sau vài giây.
+        <div class="eyebrow"><span class="dot"></span> Dành cho dân văn phòng không biết code &amp; không có thời gian học AI Agents</div>
+        <h1>Không cần học AI Agent.<br /><span>Chỉ cần biết nhắn Zalo.</span></h1>
+        <p class="hero-sub">
+          Ngoài kia ai cũng nói về AI Agent, Terminal, API, Workflow — nhưng công việc văn phòng bận rộn không cho phép bạn ngồi học kỹ thuật cả tuần.
+          Với <strong>ZDesk</strong>, bạn cài đúng 1 lần mất <strong>60 giây</strong>, từ đó chỉ cần gửi file PDF, Excel hay nhắn việc ngay trên <strong>Zalo</strong> như nhắn cho trợ lý riêng.
         </p>
         <div class="hero-cta">
-          <a class="btn btn-primary" href="#download">Tải cho Windows &amp; macOS</a>
-          <a class="btn btn-outline" href="#demo">Chạy thử Demo tương tác ↓</a>
+          <a class="btn btn-primary" href="#download">Tải ZDesk miễn phí (Windows &amp; Mac)</a>
+          <a class="btn btn-outline" href="#demo">Xem AI xử lý file trong 5 giây ↓</a>
           <a class="btn btn-outline" href="https://zalo.me/294951654735434289" target="_blank" rel="noopener">Mở Bot ZDesk trên Zalo ↗</a>
         </div>
-        <div class="trust-row">
-          <span>🔒 Không lưu file vĩnh viễn trên Cloud</span>
-          <span>⚡ Bọc sẵn OpenCode, cài 1-click không cần gõ lệnh</span>
-          <span>🔄 Tự cập nhật có chữ ký số Ed25519</span>
-          <span>👥 Hỗ trợ cả chat 1-1 &amp; nhóm @ZDesk</span>
+        <div class="stat-strip">
+          <div class="stat-box">
+            <div class="stat-num">0 dòng code</div>
+            <div class="stat-lbl">Cài 1-click, bọc sẵn OpenCode AI</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">60 giây</div>
+            <div class="stat-lbl">Quét QR Zalo là dùng được ngay</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">100% cục bộ</div>
+            <div class="stat-lbl">Tài liệu ở lại trên ổ cứng máy bạn</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">0 quyền Admin</div>
+            <div class="stat-lbl">Cài gọn trên máy công ty Windows/Mac</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- The Office AI Gap -->
+    <section id="gap">
+      <div class="container">
+        <div class="sec-head">
+          <span class="sec-tag">Khoảng trống thật ngoài công sở</span>
+          <h2>Vì sao 90% dân văn phòng vẫn làm tay dù AI đã rất giỏi?</h2>
+          <p>Không phải vì bạn ngại đổi mới — mà vì các công cụ AI hiện tại được làm cho lập trình viên, không phải cho nhịp làm việc thật trên Zalo mỗi ngày.</p>
+        </div>
+
+        <div class="grid-3">
+          <div class="cmp-card">
+            <span class="cmp-badge b-rose">Cách cũ · Làm thủ công</span>
+            <h3>Mất 1–2 tiếng/ngày cho việc lặp lại</h3>
+            <ul class="cmp-list">
+              <li>❌ Tải hàng loạt file PDF, ảnh chụp từ nhóm Zalo về máy tính.</li>
+              <li>❌ Ngồi gõ lại từng mục sang Excel, chỉnh cột, căn trang A4 không bị cắt chữ.</li>
+              <li>❌ Xuất PDF rồi gửi ngược lại vào nhóm Zalo — dễ sai sót khi cuối tháng vội.</li>
+            </ul>
+          </div>
+
+          <div class="cmp-card">
+            <span class="cmp-badge b-amber">Cách nửa vời · ChatGPT Web / Học Agent</span>
+            <h3>Quá rối hoặc không chạm được vào file thật</h3>
+            <ul class="cmp-list">
+              <li>⚠️ Công cụ AI Agent mạnh (CLI, MCP, Workflow) toàn tiếng Anh kỹ thuật — không có thời gian học.</li>
+              <li>⚠️ ChatGPT web phải copy-paste qua lại, không tự lưu ngăn nắp vào thư mục máy tính.</li>
+              <li>⚠️ Lo ngại đẩy file nội bộ, bảng lương, hồ sơ công ty lên web công cộng.</li>
+            </ul>
+          </div>
+
+          <div class="cmp-card featured">
+            <span class="cmp-badge b-blue">Cách ZDesk · AI Agent ngay trong Zalo</span>
+            <h3>Sức mạnh của kỹ sư — độ dễ của Zalo</h3>
+            <ul class="cmp-list">
+              <li>✅ <strong>Gửi thẳng file trên Zalo</strong> (dù đang ở ngoài đường hay trong cuộc họp).</li>
+              <li>✅ <strong>AI Agent chạy ngay trên máy tính của bạn</strong> — tự đọc file, tự tạo PDF/Excel chuẩn đẹp, tự lưu vào <code>TroLyViec</code>.</li>
+              <li>✅ <strong>Không lộ dữ liệu ra Cloud:</strong> trạm trung chuyển xóa sạch file tạm ngay sau khi giao xong.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="insight-box">
+          <p>
+            <strong>Điểm khác biệt cốt lõi:</strong> Bạn không cần phải trở thành chuyên gia AI để dùng được AI Agent.
+            ZDesk đóng gói sẵn toàn bộ "động cơ" OpenCode AI bên trong 1 bộ cài tiếng Việt duy nhất và nối thẳng vào khung chat Zalo bạn mở 50 lần mỗi ngày.
+          </p>
+          <a class="btn btn-primary btn-sm" href="#demo">Xem chạy thử ngay ↓</a>
         </div>
       </div>
     </section>
@@ -245,14 +381,19 @@
     <section id="demo">
       <div class="container">
         <div class="sec-head">
-          <h2>Trải nghiệm luồng chạy thực tế</h2>
-          <p>Chọn 1 kịch bản bên dưới để xem cách tin nhắn đi từ Zalo → Trạm trung chuyển Relay (tự hủy file tạm) → Máy tính cá nhân của bạn.</p>
+          <span class="sec-tag">Demo tương tác trực tiếp</span>
+          <h2>Nhìn tận mắt 1 việc 45 phút rút xuống còn 5 giây</h2>
+          <p>Bấm chọn từng tình huống công sở bên dưới để xem cách tin nhắn đi từ Zalo → Relay (không lưu file) → Máy tính cá nhân của bạn.</p>
         </div>
         <div class="demo-wrap">
           <div class="scenario-tabs">
             <button class="sc-btn active" onclick="runScenario('5s', this)">📋 Tạo phiếu Checklist 5S từ PDF</button>
             <button class="sc-btn" onclick="runScenario('report', this)">📊 Hỏi đáp &amp; Lập báo cáo Excel</button>
             <button class="sc-btn" onclick="runScenario('group', this)">👥 Gọi @ZDesk trong nhóm Zalo</button>
+          </div>
+          <div class="demo-banner" id="demo-banner">
+            <span>⏱️ So sánh thực tế: Làm thủ công 45–60 phút → ZDesk xử lý xong trong 5,5 giây</span>
+            <span>🔒 Vault Relay sau khi trả file: 0 file còn sót</span>
           </div>
           <div class="demo-grid">
             <div class="zalo-phone">
@@ -267,48 +408,80 @@
             </div>
 
             <div class="pipeline-box">
-              <div class="pipe-title">Giám sát 3 chặng thời gian thực</div>
+              <div class="pipe-title">Luồng xử lý phía sau (tự động 100%)</div>
               <div class="pipe-step" id="pipe-1">
-                <div class="pipe-head"><span>1. Zalo Bot Platform</span><span class="badge-st" id="st-1">Chờ</span></div>
-                <div class="pipe-desc" id="desc-1">Người dùng gửi tin nhắn hoặc đính kèm file PDF/Excel.</div>
+                <div class="pipe-head"><span>1. Zalo của bạn</span><span class="badge-st" id="st-1">Chờ</span></div>
+                <div class="pipe-desc" id="desc-1">Gửi tin nhắn hoặc đính kèm file PDF/Excel như chat bình thường.</div>
               </div>
               <div class="pipe-step" id="pipe-2">
-                <div class="pipe-head"><span>2. Trạm trung chuyển Relay</span><span class="badge-st" id="st-2">Chờ</span></div>
-                <div class="pipe-desc" id="desc-2">Định tuyến đúng máy tính chủ nhân, Vault tự xóa sạch sau khi chuyển xong.</div>
+                <div class="pipe-head"><span>2. Tổng đài Relay (Không lưu file)</span><span class="badge-st" id="st-2">Chờ</span></div>
+                <div class="pipe-desc" id="desc-2">Chuyển đúng tới máy tính của bạn, tự xóa sạch tệp tạm ngay sau khi gửi.</div>
               </div>
               <div class="pipe-step" id="pipe-3">
                 <div class="pipe-head"><span>3. Máy tính của bạn (OpenCode AI)</span><span class="badge-st" id="st-3">Chờ</span></div>
-                <div class="pipe-desc" id="desc-3">Xử lý cục bộ trong sandbox TroLyViec, giữ ngữ cảnh hội thoại theo đoạn chat.</div>
+                <div class="pipe-desc" id="desc-3">Xử lý cục bộ trong thư mục TroLyViec, giữ trí nhớ hội thoại theo đoạn chat.</div>
               </div>
-              <button class="btn btn-outline btn-sm" onclick="replayScenario()">↻ Chạy lại kịch bản này</button>
+              <button class="btn btn-outline btn-sm" onclick="replayScenario()">↻ Chạy lại mô phỏng</button>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- How it works -->
+    <!-- Target roles -->
+    <section id="roles">
+      <div class="container">
+        <div class="sec-head">
+          <span class="sec-tag">Thiết kế cho công việc văn phòng Việt Nam</span>
+          <h2>Ai dùng ZDesk sẽ thấy "nhẹ đầu" ngay từ ngày đầu?</h2>
+          <p>Bất kỳ ai làm việc xoay quanh Zalo, PDF, Excel và những báo cáo định kỳ — mà không muốn tốn thời gian học công nghệ phức tạp.</p>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <div class="icon-box">🗂️</div>
+            <h3>Hành chính · Nhân sự · Vận hành</h3>
+            <p>Gửi file PDF bộ ảnh tiêu chuẩn 5S, biểu mẫu, hồ sơ nhân sự qua Zalo → máy tính tự trích xuất bảng, xuất phiếu kiểm tra PDF A4 ngang + Excel 2 kỳ, hoặc gộp/tách PDF trong vài giây.</p>
+            <div class="time-pill">⚡ Tiết kiệm ~1,5 giờ mỗi đợt kiểm tra / báo cáo</div>
+          </div>
+          <div class="card">
+            <div class="icon-box">📊</div>
+            <h3>Kế toán · Kinh doanh · Quản lý</h3>
+            <p>Đang đi gặp khách hoặc họp ngoài văn phòng, chỉ cần gửi file số liệu thô lên Zalo và nhắn yêu cầu bằng tiếng Việt tự nhiên → nhận ngay file báo cáo Excel/PDF gửi lại Zalo.</p>
+            <div class="time-pill">⚡ Xử lý từ xa ngay trên máy tính tại công ty</div>
+          </div>
+          <div class="card">
+            <div class="icon-box">👥</div>
+            <h3>Trưởng nhóm · Điều phối dự án</h3>
+            <p>Mời Bot vào nhóm Zalo (phải bấm Đồng ý trên máy tính mới nối). Bot giữ im lặng khi mọi người trò chuyện, chỉ lên tiếng khi được nhắc <code>@Bot ZDesk ZD</code> và tự hiểu 15 tin nhắn gần nhất.</p>
+            <div class="time-pill">⚡ Biến tin nhắn rời rạc thành bảng đầu việc rõ ràng</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 simple steps -->
     <section id="how">
       <div class="container">
         <div class="sec-head">
-          <h2>Bắt đầu trong 3 bước — không cần biết IT</h2>
-          <p>Toàn bộ người dùng dùng chung 1 con Bot Zalo duy nhất; máy tính của ai tự xử lý việc của người đó, tách biệt hoàn toàn.</p>
+          <span class="sec-tag">Thiết lập 1 lần duy nhất</span>
+          <h2>3 bước trong 60 giây — ai cũng tự làm được</h2>
+          <p>Không phải tự tạo Bot Zalo, không cần thuê server, không cần mở màn hình đen gõ lệnh.</p>
         </div>
         <div class="grid-3">
           <div class="card">
             <div class="step-num">1</div>
-            <h3>Cài ZDesk 1-click</h3>
-            <p>Tải file <code>.exe</code> (Windows) hoặc <code>.dmg</code> (macOS). Bộ cài đã bọc sẵn <strong>OpenCode</strong> và cấu hình AI miễn phí mặc định, mở lên là sẵn sàng.</p>
+            <h3>Tải &amp; bấm Cài đặt</h3>
+            <p>Bộ cài Windows (<code>.exe</code>) và macOS (<code>.dmg</code>) đã đóng gói sẵn <strong>OpenCode AI</strong> và mô hình miễn phí mặc định. Mở lên là chạy, không cần cấu hình thêm.</p>
           </div>
           <div class="card">
             <div class="step-num">2</div>
-            <h3>Quét QR &amp; nhắn mã kích hoạt</h3>
-            <p>Dùng Zalo trên điện thoại quét mã QR hiển thị trên app để mở <strong>Bot ZDesk ZD</strong>, rồi nhắn mã <code>KICHHOAT-XXXXXX</code> 1 lần duy nhất.</p>
+            <h3>Quét QR mở Bot Zalo</h3>
+            <p>Dùng điện thoại quét mã QR trên màn hình ZDesk để mở <strong>Bot ZDesk ZD</strong>, rồi nhắn mã <code>KICHHOAT-XXXXXX</code>. Tổng đài sẽ ghép riêng tài khoản Zalo với máy tính của bạn.</p>
           </div>
           <div class="card">
             <div class="step-num">3</div>
-            <h3>Giao việc ngay trên Zalo</h3>
-            <p>Gửi file PDF, Excel, ảnh hoặc hỏi đáp tự nhiên trên Zalo — ngay cả khi bạn đang ở ngoài đường, máy tính ở văn phòng vẫn xử lý và gửi trả kết quả.</p>
+            <h3>Cứ thế nhắn việc trên Zalo</h3>
+            <p>Từ giờ máy tính của bạn chạy êm dưới khay hệ thống. Cứ gửi file hoặc nhắn câu hỏi vào Zalo — có bản mới ZDesk cũng tự báo cập nhật 1 chạm.</p>
           </div>
         </div>
       </div>
@@ -318,15 +491,16 @@
     <section id="download">
       <div class="container">
         <div class="sec-head">
-          <h2>Tải ZDesk cho máy tính của bạn</h2>
-          <p id="release-status">Đang kiểm tra phiên bản phát hành mới nhất từ GitHub Releases...</p>
+          <span class="sec-tag">Tải xuống miễn phí</span>
+          <h2>Cài ZDesk cho máy tính của bạn ngay hôm nay</h2>
+          <p id="release-status">Đang kiểm tra phiên bản mới nhất từ GitHub Releases...</p>
         </div>
         <div class="grid-3">
           <div class="card dl-card">
             <div>
               <span class="dl-version" id="ver-win">v0.1.0</span>
               <h3 style="margin-top:10px;">Windows 10 / 11 (64-bit)</h3>
-              <p class="dl-meta">Bộ cài NSIS Per-User (không cần quyền Admin). Đã bọc sẵn OpenCode &amp; uv (~120 MB).</p>
+              <p class="dl-meta">Cài Per-User (không cần quyền Admin). Đã bọc sẵn OpenCode v2.5.1 &amp; uv (~120 MB). Lần đầu mở nếu Windows SmartScreen hỏi → bấm <em>More info → Run anyway</em>.</p>
             </div>
             <a id="dl-win" class="btn btn-primary" href="https://github.com/tanhaien/zdesk-releases/releases" target="_blank" rel="noopener">Tải bản Windows (.exe)</a>
           </div>
@@ -335,7 +509,7 @@
             <div>
               <span class="dl-version" id="ver-arm">v0.1.0</span>
               <h3 style="margin-top:10px;">macOS Apple Silicon</h3>
-              <p class="dl-meta">Cho Mac chip M1 / M2 / M3 / M4 (macOS 12 Monterey trở lên, khuyên dùng macOS 13+).</p>
+              <p class="dl-meta">Cho MacBook / iMac chip M1, M2, M3, M4 (macOS 12 Monterey trở lên, khuyên dùng macOS 13+). Kéo vào Applications → nếu Gatekeeper hỏi thì bấm <em>Privacy &amp; Security → Open Anyway</em>.</p>
             </div>
             <a id="dl-arm" class="btn btn-primary" href="https://github.com/tanhaien/zdesk-releases/releases" target="_blank" rel="noopener">Tải bản Mac M1–M4 (.dmg)</a>
           </div>
@@ -344,7 +518,7 @@
             <div>
               <span class="dl-version" id="ver-x64">v0.1.0</span>
               <h3 style="margin-top:10px;">macOS Intel (x64)</h3>
-              <p class="dl-meta">Cho MacBook / iMac chip Intel (macOS 12 trở lên, dùng bản OpenCode baseline tương thích rộng).</p>
+              <p class="dl-meta">Cho MacBook / iMac chip Intel (macOS 12 trở lên, bọc sẵn bản OpenCode baseline tương thích rộng với máy đời cũ hơn).</p>
             </div>
             <a id="dl-x64" class="btn btn-outline" href="https://github.com/tanhaien/zdesk-releases/releases" target="_blank" rel="noopener">Tải bản Mac Intel (.dmg)</a>
           </div>
@@ -352,23 +526,52 @@
       </div>
     </section>
 
-    <!-- Security -->
+    <!-- FAQ -->
+    <section id="faq">
+      <div class="container">
+        <div class="sec-head">
+          <span class="sec-tag">Giải tỏa mọi băn khoăn</span>
+          <h2>Câu hỏi thường gặp của anh chị em văn phòng</h2>
+        </div>
+        <div class="faq-grid">
+          <div class="faq-item">
+            <h3>Mình hoàn toàn mù công nghệ, có cài và dùng được không?</h3>
+            <p>Hoàn toàn được. Giao diện ZDesk 100% tiếng Việt đời thường, không có thuật ngữ lập trình hay màn hình dòng lệnh. Bạn chỉ cần cài file như cài Zalo PC rồi quét mã QR 1 lần là xong.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Máy tính công ty không có quyền Admin có cài được không?</h3>
+            <p>Có! Bản Windows dùng chế độ cài đặt <strong>Per-User</strong> nên không đòi mật khẩu Admin và tự kết nối ra ngoài bình thường qua Wi-Fi/tường lửa văn phòng.</p>
+          </div>
+          <div class="faq-item">
+            <h3>AI có lỡ xóa nhầm file quan trọng ngoài Desktop hay ổ D không?</h3>
+            <p>Không bao giờ. ZDesk khóa cứng phạm vi làm việc của AI bên trong duy nhất thư mục an toàn <code>Documents/TroLyViec</code> và tự động sao lưu 14 ngày trước khi ghi đè file.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Tài liệu công ty gửi qua Zalo có bị lưu trên máy chủ lạ không?</h3>
+            <p>Trạm trung chuyển Relay chỉ là "ống dẫn" tạm thời để nối Zalo với máy tính của bạn. Tệp đính kèm được khóa riêng theo mã máy và <strong>xóa sạch ngay sau khi gửi xong</strong> (tối đa 15 phút).</p>
+          </div>
+          <div class="faq-item">
+            <h3>Nếu dùng 2 máy (máy công ty &amp; máy ở nhà) hoặc muốn ngắt kết nối?</h3>
+            <p>Khi bạn quét mã ghép nối sang máy mới, ZDesk tự động chuyển kết nối và gỡ khỏi máy cũ. Bất cứ lúc nào muốn dừng, chỉ cần nhắn <code>/ngatketnoi</code> trên Zalo hoặc bấm nút Ngắt kết nối trong app.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Có phải trả phí duy trì AI hàng tháng không?</h3>
+            <p>ZDesk cấu hình sẵn nguồn mô hình AI miễn phí (tự đồng bộ và tự chuyển model dự phòng khi cần). Nếu công việc nặng hơn, bạn vẫn có thể dán API Key riêng của mình trong mục Cài đặt.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final CTA -->
     <section>
       <div class="container">
-        <div class="sec-banner">
-          <div>
-            <h2>Thiết kế lấy quyền riêng tư làm gốc</h2>
-            <p>Khác với các dịch vụ AI đẩy toàn bộ dữ liệu công ty lên máy chủ bên thứ ba, ZDesk giữ tài liệu gốc và kết quả xử lý nằm gọn trên ổ cứng của bạn.</p>
-            <div style="margin-top:18px;">
-              <a class="btn btn-outline btn-sm" href="privacy.html">Đọc Chính sách bảo mật &amp; Điều khoản →</a>
-            </div>
+        <div class="cta-box">
+          <h2>Bớt 2 tiếng làm tay mỗi ngày — bắt đầu ngay từ khung chat Zalo</h2>
+          <p>Không cần đợi "rảnh rồi học AI Agent". Tải ZDesk về máy trong 60 giây và để trợ lý AI xử lý file ngay trên máy tính của bạn.</p>
+          <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px;">
+            <a class="btn btn-white" href="#download">Tải ZDesk miễn phí ngay</a>
+            <a class="btn btn-outline" style="background:transparent;color:#fff;border-color:rgba(255,255,255,0.4);" href="privacy.html">Xem Chính sách bảo mật</a>
           </div>
-          <ul class="sec-list">
-            <li>✅ <strong>Sandbox thư mục riêng:</strong> AI chỉ được đọc/ghi trong <code>Documents/TroLyViec</code>, tự sao lưu 14 ngày trước khi ghi đè.</li>
-            <li>✅ <strong>Relay không lưu file:</strong> Tệp đính kèm chỉ đi qua tủ tạm có khóa theo từng máy và xóa ngay sau khi gửi xong (tối đa 15 phút).</li>
-            <li>✅ <strong>Kiểm soát nhóm chủ động:</strong> Phải bấm "Đồng ý" trên màn hình máy tính thì nhóm Zalo mới được liên kết.</li>
-            <li>✅ <strong>Ngắt kết nối 1 chạm:</strong> Gõ <code>/ngatketnoi</code> trên Zalo hoặc bấm nút trên Desktop để hủy liên kết 2 chiều tức thì.</li>
-          </ul>
         </div>
       </div>
     </section>
@@ -376,9 +579,9 @@
 
   <footer>
     <div class="container foot-row">
-      <div><strong>ZDesk</strong> · Trợ lý làm việc qua Zalo chạy cục bộ trên máy tính.</div>
+      <div><strong>ZDesk</strong> · Trợ lý AI làm việc qua Zalo, chạy cục bộ trên máy tính của bạn.</div>
       <div class="foot-links">
-        <a href="privacy.html">Chính sách bảo mật</a>
+        <a href="privacy.html">Chính sách bảo mật &amp; Điều khoản</a>
         <a href="https://github.com/tanhaien/zdesk-releases/releases" target="_blank" rel="noopener">GitHub Releases</a>
         <a href="https://zalo.me/294951654735434289" target="_blank" rel="noopener">Bot ZDesk ZD</a>
       </div>
@@ -390,11 +593,13 @@
       '5s': {
         title: 'Bot ZDesk ZD',
         sub: 'Đã ghép nối • Máy tính văn phòng (Online)',
+        bannerLeft: '⏱️ So sánh thực tế: Làm thủ công 45–60 phút → ZDesk xong trong 5,5 giây',
+        bannerRight: '🔒 Vault Relay sau khi trả file: 0 file còn sót',
         steps: [
           { delay: 200, pipe: 1, pipeText: 'Nhận tệp HD_ẢNH CHECK LIST 5S.pdf (1,01 MB) từ Zalo', msg: { who: 'me', text: 'Làm phiếu checklist 5S cơ sở HD giúp mình', file: { ext: 'PDF', cls: 'ext-pdf', name: 'HD_ẢNH CHECK LIST 5S.pdf (1,01 MB)' } } },
-          { delay: 950, pipe: 2, pipeText: 'Xác thực đúng chủ máy → lưu Vault tạm → phát hiệu ứng đang nhập...', msg: { who: 'bot', typing: true, text: 'Bot ZDesk ZD đang nhập...' } },
-          { delay: 1900, pipe: 3, pipeText: 'OpenCode CLI đọc PDF trong TroLyViec/NhanFile → xuất PDF A4 ngang + Excel 2 kỳ (01–15 & 16–31).' },
-          { delay: 3200, pipe: 4, pipeText: 'Trả file về Zalo trong 5,5 giây & xóa sạch Vault (0 file còn sót).', replaceTyping: true, msg: { who: 'bot', text: 'Đã tạo xong bộ phiếu Checklist 5S cơ sở HD (7 nhóm, 49 mục tiêu chí, chia 2 kỳ 01–15 và 16–31, không cắt chữ) gồm bản PDF khổ A4 ngang và bản Excel.', files: [
+          { delay: 950, pipe: 2, pipeText: 'Xác thực đúng chủ máy → lưu Vault tạm → bật trạng thái đang nhập...', msg: { who: 'bot', typing: true, text: 'Bot ZDesk ZD đang nhập...' } },
+          { delay: 1900, pipe: 3, pipeText: 'OpenCode AI đọc PDF trong TroLyViec/NhanFile → xuất PDF A4 ngang + Excel 2 kỳ (01–15 & 16–31).' },
+          { delay: 3200, pipe: 4, pipeText: 'Trả đủ 2 file về Zalo sau 5,5 giây & xóa sạch Vault (0 file còn sót).', replaceTyping: true, msg: { who: 'bot', text: 'Đã tạo xong bộ phiếu Checklist 5S cơ sở HD (7 nhóm, 49 mục tiêu chí, chia 2 kỳ 01–15 và 16–31, không cắt chữ) gồm bản PDF khổ A4 ngang và bản Excel.', files: [
             { ext: 'PDF', cls: 'ext-pdf', name: 'Phieu_Checklist_5S_HD_20261225.pdf (191 KB)' },
             { ext: 'XLSX', cls: 'ext-xlsx', name: 'Phieu_Checklist_5S_HD_20261225.xlsx (32 KB)' }
           ] } }
@@ -402,23 +607,27 @@
       },
       'report': {
         title: 'Bot ZDesk ZD',
-        sub: 'Đã ghép nối • OpenCode CLI (Giữ phiên hội thoại)',
+        sub: 'Đã ghép nối • OpenCode AI (Nhớ ngữ cảnh hội thoại)',
+        bannerLeft: '💬 Không cần học viết prompt kỹ thuật — nhắn tự nhiên như nhắn cho đồng nghiệp',
+        bannerRight: '⚡ Tự động chuyển model AI dự phòng nếu hết lượt',
         steps: [
-          { delay: 200, pipe: 1, pipeText: 'Nhận câu hỏi từ Zalo của Hoàng Yến', msg: { who: 'me', text: 'M làm được những gì? Làm được file báo cáo k?' } },
-          { delay: 800, pipe: 2, pipeText: 'Chuyển yêu cầu qua WSS bảo mật tới đúng máy đã ghép nối.', msg: { who: 'bot', typing: true, text: 'Bot ZDesk ZD đang nhập...' } },
-          { delay: 1650, pipe: 3, pipeText: 'OpenCode CLI nối tiếp phiên (--session), tự chọn model khả dụng và lọc sạch Markdown cho Zalo.' },
-          { delay: 2600, pipe: 4, pipeText: 'Gửi trả câu trả lời văn bản thuần dễ đọc trên Zalo.', replaceTyping: true, msg: { who: 'bot', text: 'Mình làm được khá nhiều việc nha bạn Yến 😊\n\n📄 Xử lý file PDF: gộp file, tách trang, trích bảng biểu.\n📋 Tạo phiếu Checklist 5S: xuất PDF A4 ngang + Excel.\n📊 File báo cáo: có luôn! Gửi file số liệu vào, mình tổng hợp thành file Excel/PDF gửi lại qua Zalo ngay.' } }
+          { delay: 200, pipe: 1, pipeText: 'Nhận câu hỏi tự nhiên trên Zalo từ Hoàng Yến', msg: { who: 'me', text: 'M làm được những gì? Làm được file báo cáo k?' } },
+          { delay: 800, pipe: 2, pipeText: 'Định tuyến qua kết nối WSS bảo mật tới đúng máy tính đã ghép nối.', msg: { who: 'bot', typing: true, text: 'Bot ZDesk ZD đang nhập...' } },
+          { delay: 1650, pipe: 3, pipeText: 'OpenCode AI nối tiếp phiên hội thoại, trả lời tiếng Việt thuần gọn gàng (không dính ký tự Markdown).' },
+          { delay: 2600, pipe: 4, pipeText: 'Gửi trả câu trả lời rõ ràng trên Zalo.', replaceTyping: true, msg: { who: 'bot', text: 'Mình làm được khá nhiều việc nha bạn Yến 😊\n\n📄 Xử lý file PDF: gộp file, tách trang, trích bảng biểu.\n📋 Tạo phiếu Checklist 5S: xuất PDF A4 ngang + Excel.\n📊 File báo cáo: có luôn! Gửi file số liệu vào, mình tổng hợp thành file Excel/PDF gửi lại qua Zalo ngay.' } }
         ]
       },
       'group': {
         title: 'Nhóm Hành Chính — Cơ sở HD',
-        sub: 'Đã liên kết máy tính • Bộ đệm 15 tin nhắn gần nhất',
+        sub: 'Đã duyệt liên kết • Tự hiểu 15 tin nhắn gần nhất',
+        bannerLeft: '👥 Bot giữ im lặng khi nhóm trò chuyện, chỉ phản hồi khi được gọi @Bot ZDesk ZD',
+        bannerRight: '🛡️ Phải bấm "Đồng ý" trên máy tính thì nhóm mới kết nối được',
         steps: [
-          { delay: 200, pipe: 1, pipeText: 'Tin trò chuyện thường trong nhóm — Bot giữ im lặng, chỉ lưu ngữ cảnh 15 tin gần nhất.', msg: { who: 'me', text: 'Chị Lan: Tí nữa tổng hợp giúp chị lịch kiểm tra 5S tuần tới nhé cả nhà' } },
-          { delay: 1100, pipe: 1, pipeText: 'Phát hiện lệnh nhắc @Bot ZDesk ZD trong nhóm!', msg: { who: 'me', text: 'Anh Minh: @Bot ZDesk ZD tổng hợp lịch kiểm tra từ các tin nhắn ở trên thành file Excel giúp anh' } },
-          { delay: 1800, pipe: 2, pipeText: 'Đóng gói kèm 15 tin nhắn ngữ cảnh gần nhất → đẩy xuống máy đã duyệt nhóm.', msg: { who: 'bot', typing: true, text: 'Bot ZDesk ZD đang nhập...' } },
-          { delay: 2700, pipe: 3, pipeText: 'OpenCode đọc ngữ cảnh nhóm → tạo bảng lịch Excel trong TroLyViec/TraFile.' },
-          { delay: 3700, pipe: 4, pipeText: 'Gửi file Excel trực tiếp vào nhóm và dọn sạch tệp tạm.', replaceTyping: true, msg: { who: 'bot', text: 'Mình đã tổng hợp lịch kiểm tra 5S từ thảo luận của nhóm thành bảng Excel gọn gàng bên dưới nhé!', files: [
+          { delay: 200, pipe: 1, pipeText: 'Tin trò chuyện thường trong nhóm — Bot im lặng, chỉ đệm ngữ cảnh 15 tin gần nhất trong RAM.', msg: { who: 'me', text: 'Chị Lan: Tí nữa tổng hợp giúp chị lịch kiểm tra 5S tuần tới nhé cả nhà' } },
+          { delay: 1100, pipe: 1, pipeText: 'Phát hiện lệnh gọi @Bot ZDesk ZD trong nhóm!', msg: { who: 'me', text: 'Anh Minh: @Bot ZDesk ZD tổng hợp lịch kiểm tra từ các tin nhắn ở trên thành file Excel giúp anh' } },
+          { delay: 1800, pipe: 2, pipeText: 'Gửi kèm ngữ cảnh 15 tin nhắn gần nhất → đẩy xuống máy tính đã duyệt nhóm.', msg: { who: 'bot', typing: true, text: 'Bot ZDesk ZD đang nhập...' } },
+          { delay: 2700, pipe: 3, pipeText: 'OpenCode AI đọc thảo luận nhóm → lập bảng lịch Excel trong TroLyViec/TraFile.' },
+          { delay: 3700, pipe: 4, pipeText: 'Gửi file Excel vào thẳng nhóm và dọn sạch tệp tạm.', replaceTyping: true, msg: { who: 'bot', text: 'Mình đã tổng hợp lịch kiểm tra 5S từ thảo luận của nhóm thành bảng Excel gọn gàng bên dưới nhé!', files: [
             { ext: 'XLSX', cls: 'ext-xlsx', name: 'Lich_Kiem_Tra_5S_Tuan_Toi.xlsx (18 KB)' }
           ] } }
         ]
@@ -428,10 +637,7 @@
     let currentScenario = '5s';
     let timers = [];
 
-    function clearTimers() {
-      timers.forEach(clearTimeout);
-      timers = [];
-    }
+    function clearTimers() { timers.forEach(clearTimeout); timers = []; }
 
     function resetPipes() {
       for (let i = 1; i <= 3; i++) {
@@ -447,22 +653,17 @@
         const st = document.getElementById('st-' + i);
         el.classList.remove('active', 'done');
         if (step > 3) {
-          el.classList.add('done');
-          st.textContent = 'Hoàn tất';
+          el.classList.add('done'); st.textContent = 'Hoàn tất';
         } else if (i < step) {
-          el.classList.add('done');
-          st.textContent = 'Xong';
+          el.classList.add('done'); st.textContent = 'Xong';
         } else if (i === step) {
-          el.classList.add('active');
-          st.textContent = 'Đang chạy';
+          el.classList.add('active'); st.textContent = 'Đang chạy';
           if (text) document.getElementById('desc-' + i).textContent = text;
         } else {
           st.textContent = 'Chờ';
         }
       }
-      if (step === 4 && text) {
-        document.getElementById('desc-2').textContent = text;
-      }
+      if (step === 4 && text) document.getElementById('desc-2').textContent = text;
     }
 
     function appendMsg(m, replaceTyping) {
@@ -503,6 +704,7 @@
       const sc = SCENARIOS[key];
       document.getElementById('chat-title').textContent = sc.title;
       document.getElementById('chat-sub').textContent = sc.sub;
+      document.getElementById('demo-banner').innerHTML = `<span>${sc.bannerLeft}</span><span>${sc.bannerRight}</span>`;
       document.getElementById('zalo-msgs').innerHTML = '';
 
       sc.steps.forEach(s => {
@@ -516,12 +718,11 @@
 
     function replayScenario() { runScenario(currentScenario); }
 
-    // Fetch latest release assets from public GitHub Releases
     async function loadLatestRelease() {
       const statusEl = document.getElementById('release-status');
       try {
         const res = await fetch('https://api.github.com/repos/tanhaien/zdesk-releases/releases/latest');
-        if (!res.ok) throw new Error('no release yet');
+        if (!res.ok) throw new Error('no release');
         const rel = await res.json();
         const tag = rel.tag_name || 'v0.1.0';
         const assets = rel.assets || [];
@@ -534,9 +735,9 @@
         if (win) document.getElementById('dl-win').href = win.browser_download_url;
         if (arm) document.getElementById('dl-arm').href = arm.browser_download_url;
         if (x64) document.getElementById('dl-x64').href = x64.browser_download_url;
-        statusEl.textContent = `Phiên bản mới nhất: ${tag} — Đã ký chữ ký cập nhật tự động (Ed25519).`;
+        statusEl.textContent = `Phiên bản mới nhất: ${tag} — Đã đóng gói sẵn OpenCode v2.5.1 & ký chữ ký tự cập nhật.`;
       } catch {
-        statusEl.textContent = 'Bản Beta v0.1.0 sẵn sàng — bộ cài chính thức sẽ tự động xuất hiện ngay khi phát hành tag đầu tiên trên GitHub Releases.';
+        statusEl.textContent = 'Phiên bản v0.1.0 (Beta) — chọn đúng hệ điều hành máy tính của bạn bên dưới.';
       }
     }
 
