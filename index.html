@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ZDesk — Không cần học AI Agent. Chỉ cần biết nhắn Zalo.</title>
-  <meta name="description" content="Dành cho dân văn phòng không biết code và không có thời gian học AI Agents. Cài ZDesk trong 60 giây, gửi file PDF/Excel trên Zalo và nhận kết quả xử lý cục bộ ngay trên máy tính của bạn." />
+  <meta name="description" content="Trợ lý AI Agent đa năng cho dân văn phòng không biết code: xử lý Word, Slide PowerPoint, Excel, PDF, Ảnh, Email ngay trên máy tính, tự học quy trình & mẫu biểu qua Zalo, kèm Trợ lý Hỗ trợ Cài đặt ngay trong app." />
   <style>
     :root {
       --bg: #f8fafc;
@@ -35,6 +35,7 @@
       -webkit-font-smoothing: antialiased;
     }
     a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
     .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
 
     /* Nav */
@@ -70,7 +71,7 @@
 
     /* Hero */
     .hero {
-      padding: 72px 0 54px; text-align: center;
+      padding: 68px 0 52px; text-align: center;
       background: radial-gradient(circle at 50% -10%, rgba(37,99,235,0.11), transparent 55%);
     }
     .eyebrow {
@@ -83,7 +84,7 @@
     .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); display: inline-block; }
     .hero h1 {
       font-size: clamp(32px, 5.2vw, 52px); line-height: 1.14; font-weight: 900;
-      letter-spacing: -0.03em; max-width: 860px; margin: 0 auto 20px;
+      letter-spacing: -0.03em; max-width: 880px; margin: 0 auto 20px;
     }
     .hero h1 span {
       background: linear-gradient(135deg, #2563eb, #0284c7);
@@ -91,24 +92,24 @@
     }
     .hero-sub {
       font-size: clamp(16px, 2vw, 19px); color: var(--muted);
-      max-width: 720px; margin: 0 auto 30px;
+      max-width: 740px; margin: 0 auto 30px;
     }
     .hero-cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-bottom: 32px; }
     .stat-strip {
       display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;
-      max-width: 860px; margin: 0 auto;
+      max-width: 880px; margin: 0 auto;
     }
     @media (max-width: 760px) { .stat-strip { grid-template-columns: repeat(2, 1fr); } }
     .stat-box {
       background: #fff; border: 1px solid var(--border); border-radius: 14px;
       padding: 14px 12px; box-shadow: 0 2px 8px rgba(15,23,42,0.03);
     }
-    .stat-num { font-size: 20px; font-weight: 900; color: var(--primary); line-height: 1.2; }
+    .stat-num { font-size: 19px; font-weight: 900; color: var(--primary); line-height: 1.2; }
     .stat-lbl { font-size: 12.5px; color: var(--muted); margin-top: 3px; }
 
     /* Sections */
-    section { padding: 56px 0; }
-    .sec-head { text-align: center; max-width: 740px; margin: 0 auto 38px; }
+    section { padding: 54px 0; }
+    .sec-head { text-align: center; max-width: 760px; margin: 0 auto 36px; }
     .sec-tag {
       display: inline-block; font-size: 12px; font-weight: 800; text-transform: uppercase;
       letter-spacing: 0.06em; color: var(--primary); margin-bottom: 8px;
@@ -116,10 +117,29 @@
     .sec-head h2 { font-size: clamp(24px, 3.4vw, 35px); font-weight: 800; margin-bottom: 12px; letter-spacing: -0.02em; line-height: 1.22; }
     .sec-head p { color: var(--muted); font-size: 15.5px; }
 
+    /* Showcase Rows with Custom Visuals */
+    .showcase-row {
+      display: grid; grid-template-columns: 1.05fr 1fr; gap: 34px; align-items: center;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 24px;
+      padding: 30px; box-shadow: 0 10px 30px rgba(15,23,42,0.05); margin-bottom: 26px;
+    }
+    .showcase-row.reverse { grid-template-columns: 1fr 1.05fr; }
+    @media (max-width: 860px) {
+      .showcase-row, .showcase-row.reverse { grid-template-columns: 1fr; padding: 20px; }
+      .nav-links { display: none; }
+    }
+    .showcase-img {
+      border-radius: 16px; overflow: hidden; border: 1px solid var(--border);
+      background: #f8fafc; box-shadow: 0 8px 24px rgba(15,23,42,0.08);
+    }
+    .showcase-body h3 { font-size: clamp(21px, 2.5vw, 27px); font-weight: 800; line-height: 1.25; margin: 8px 0 12px; }
+    .showcase-body p { font-size: 14.8px; color: var(--muted); margin-bottom: 14px; }
+    .check-list { list-style: none; display: flex; flex-direction: column; gap: 9px; font-size: 14px; color: #1e293b; }
+    .check-list li { display: flex; align-items: flex-start; gap: 8px; }
+
     /* Gap Comparison */
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-    @media (max-width: 860px) { .grid-3 { grid-template-columns: 1fr; } .nav-links { display: none; } }
-
+    @media (max-width: 860px) { .grid-3 { grid-template-columns: 1fr; } }
     .cmp-card {
       background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
       padding: 24px; display: flex; flex-direction: column; gap: 12px;
@@ -140,30 +160,6 @@
     .cmp-list { list-style: none; display: flex; flex-direction: column; gap: 9px; font-size: 14px; color: var(--muted); }
     .cmp-card.featured .cmp-list { color: #1e293b; }
 
-    /* Why quote */
-    .insight-box {
-      margin-top: 26px; background: #0f172a; color: #f8fafc; border-radius: 18px;
-      padding: 24px 28px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px;
-    }
-    .insight-box p { max-width: 720px; font-size: 15.5px; color: #e2e8f0; }
-    .insight-box strong { color: #60a5fa; }
-
-    /* Role cards */
-    .card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
-      padding: 24px; display: flex; flex-direction: column; gap: 10px;
-      box-shadow: 0 4px 14px rgba(15,23,42,0.03);
-    }
-    .icon-box {
-      width: 42px; height: 42px; border-radius: 12px; background: var(--primary-soft);
-      display: grid; place-items: center; font-size: 20px;
-    }
-    .card h3 { font-size: 17px; font-weight: 800; }
-    .card p { font-size: 14px; color: var(--muted); }
-    .time-pill {
-      margin-top: auto; padding-top: 8px; font-size: 12.5px; font-weight: 700; color: var(--green);
-    }
-
     /* Interactive Demo */
     .demo-wrap {
       background: var(--surface); border: 1px solid var(--border);
@@ -171,19 +167,17 @@
     }
     .scenario-tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; justify-content: center; }
     .sc-btn {
-      padding: 10px 16px; border-radius: 12px; border: 1px solid var(--border);
+      padding: 10px 15px; border-radius: 12px; border: 1px solid var(--border);
       background: #f8fafc; font-weight: 700; font-size: 13.5px; color: var(--muted);
       cursor: pointer; transition: all .15s ease;
     }
     .sc-btn:hover { border-color: #93c5fd; color: var(--text); }
     .sc-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); box-shadow: 0 4px 12px rgba(37,99,235,0.22); }
-
     .demo-banner {
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
       padding: 10px 16px; border-radius: 12px; background: var(--green-soft); border: 1px solid #a7f3d0;
       color: #065f46; font-size: 13.5px; font-weight: 600; margin-bottom: 18px;
     }
-
     .demo-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 20px; align-items: stretch; }
     @media (max-width: 840px) { .demo-grid { grid-template-columns: 1fr; } }
 
@@ -213,6 +207,9 @@
     .file-ext { padding: 4px 7px; border-radius: 6px; font-size: 11px; font-weight: 800; color: #fff; }
     .ext-pdf { background: #dc2626; }
     .ext-xlsx { background: #059669; }
+    .ext-docx { background: #2563eb; }
+    .ext-pptx { background: #ea580c; }
+    .ext-md { background: #7c3aed; }
     @keyframes pop { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
 
     .pipeline-box {
@@ -232,13 +229,14 @@
     .pipe-step.active .badge-st { background: var(--primary); color: #fff; }
     .pipe-step.done .badge-st { background: var(--green); color: #fff; }
 
-    /* Steps */
-    .step-num {
-      width: 36px; height: 36px; border-radius: 11px; background: var(--primary); color: #fff;
-      display: grid; place-items: center; font-weight: 800; font-size: 15px;
+    /* Cards */
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 24px; display: flex; flex-direction: column; gap: 10px;
+      box-shadow: 0 4px 14px rgba(15,23,42,0.03);
     }
-
-    /* Download cards */
+    .card h3 { font-size: 17px; font-weight: 800; }
+    .card p { font-size: 14px; color: var(--muted); }
     .dl-card { justify-content: space-between; }
     .dl-meta { font-size: 13px; color: var(--muted); margin: 8px 0 14px; }
     .dl-version { font-size: 12px; font-weight: 700; color: var(--green); background: var(--green-soft); padding: 3px 10px; border-radius: 999px; display: inline-block; width: fit-content; }
@@ -259,7 +257,7 @@
       box-shadow: 0 18px 40px rgba(37,99,235,0.22);
     }
     .cta-box h2 { font-size: clamp(24px, 3.5vw, 34px); font-weight: 900; margin-bottom: 12px; }
-    .cta-box p { color: #dbeafe; max-width: 640px; margin: 0 auto 24px; font-size: 15.5px; }
+    .cta-box p { color: #dbeafe; max-width: 660px; margin: 0 auto 24px; font-size: 15.5px; }
     .btn-white { background: #fff; color: #1d4ed8; font-weight: 800; }
     .btn-white:hover { background: #eff6ff; transform: translateY(-1px); }
 
@@ -280,9 +278,9 @@
         <span>ZDesk</span>
       </a>
       <nav class="nav-links">
-        <a href="#gap">Tại sao cần ZDesk?</a>
-        <a href="#demo">Thử Demo</a>
-        <a href="#roles">Ai nên dùng?</a>
+        <a href="#gap">Tại sao ZDesk?</a>
+        <a href="#showcases">Hướng dẫn &amp; Tri thức</a>
+        <a href="#demo">Demo tương tác</a>
         <a href="#download">Tải về</a>
         <a href="#faq">Hỏi đáp</a>
       </nav>
@@ -297,30 +295,92 @@
         <div class="eyebrow"><span class="dot"></span> Dành cho dân văn phòng không biết code &amp; không có thời gian học AI Agents</div>
         <h1>Không cần học AI Agent.<br /><span>Chỉ cần biết nhắn Zalo.</span></h1>
         <p class="hero-sub">
-          Ngoài kia ai cũng nói về AI Agent, Terminal, API, Workflow — nhưng công việc văn phòng bận rộn không cho phép bạn ngồi học kỹ thuật cả tuần.
-          Với <strong>ZDesk</strong>, bạn cài đúng 1 lần mất <strong>60 giây</strong>, từ đó chỉ cần gửi file PDF, Excel hay nhắn việc ngay trên <strong>Zalo</strong> như nhắn cho trợ lý riêng.
+          Thay vì tốn cả tuần học Terminal, API hay Workflow phức tạp, bạn cài <strong>ZDesk</strong> trong 60 giây — biến máy tính thành <strong>trợ lý AI toàn năng</strong> (Word, Slide PowerPoint, Excel, PDF, Ảnh, Email, Báo cáo) biết học đúng quy trình &amp; mẫu biểu của chính bạn ngay trên Zalo.
         </p>
         <div class="hero-cta">
           <a class="btn btn-primary" href="#download">Tải ZDesk miễn phí (Windows &amp; Mac)</a>
-          <a class="btn btn-outline" href="#demo">Xem AI xử lý file trong 5 giây ↓</a>
+          <a class="btn btn-outline" href="#showcases">Xem cách dạy AI &amp; nạp tri thức ↓</a>
           <a class="btn btn-outline" href="https://zalo.me/294951654735434289" target="_blank" rel="noopener">Mở Bot ZDesk trên Zalo ↗</a>
         </div>
         <div class="stat-strip">
           <div class="stat-box">
-            <div class="stat-num">0 dòng code</div>
-            <div class="stat-lbl">Cài 1-click, bọc sẵn OpenCode AI</div>
+            <div class="stat-num">Đa năng 100%</div>
+            <div class="stat-lbl">Word · Slide · Excel · PDF · Ảnh · Email</div>
           </div>
           <div class="stat-box">
-            <div class="stat-num">60 giây</div>
-            <div class="stat-lbl">Quét QR Zalo là dùng được ngay</div>
+            <div class="stat-num">Biết học việc</div>
+            <div class="stat-lbl">Thả file mẫu &amp; quy trình vào Zalo là nhớ</div>
           </div>
           <div class="stat-box">
-            <div class="stat-num">100% cục bộ</div>
-            <div class="stat-lbl">Tài liệu ở lại trên ổ cứng máy bạn</div>
+            <div class="stat-num">Có Trợ lý cài đặt</div>
+            <div class="stat-lbl">Tab Hỗ trợ tự khám máy &amp; chỉ từng bước</div>
           </div>
           <div class="stat-box">
-            <div class="stat-num">0 quyền Admin</div>
-            <div class="stat-lbl">Cài gọn trên máy công ty Windows/Mac</div>
+            <div class="stat-num">Dữ liệu ở máy bạn</div>
+            <div class="stat-lbl">Relay không lưu file · Không cần Admin</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Visual Showcases (All Office + Teach Knowledge + Support Agent) -->
+    <section id="showcases">
+      <div class="container">
+        <div class="sec-head">
+          <span class="sec-tag">Không chỉ là AI trả lời chữ — mà là Trợ lý làm việc thật</span>
+          <h2>3 lý do ZDesk thông minh &amp; chính xác hơn mọi chatbot thông thường</h2>
+          <p>Một AI Agent đứng một mình như nhân viên mới ra trường — nhanh nhưng chưa hiểu việc công ty bạn. ZDesk kết hợp AI Agent mạnh mẽ với <strong>Kho Tri thức riêng</strong> và <strong>Trợ lý Hỗ trợ Cài đặt</strong> ngay trên máy bạn.</p>
+        </div>
+
+        <!-- Showcase 1: All Office -->
+        <div class="showcase-row">
+          <div class="showcase-img">
+            <img src="assets/showcase_all_office.jpg" alt="ZDesk xử lý đa năng Word, PowerPoint, Excel, PDF, Ảnh và Email qua Zalo" loading="lazy" />
+          </div>
+          <div class="showcase-body">
+            <span class="sec-tag">01 · Không giới hạn định dạng</span>
+            <h3>1 khung chat Zalo — làm trọn mọi đầu việc văn phòng</h3>
+            <p>Không bó hẹp ở PDF hay Excel. Vì chạy bằng động cơ AI Agent thật ngay trên máy tính, bạn có thể giao bất kỳ việc giấy tờ nào đang lặp đi lặp lại mỗi ngày:</p>
+            <ul class="check-list">
+              <li>📝 <strong>Word (.docx):</strong> Soạn công văn, tờ trình, hợp đồng, biên bản cuộc họp theo đúng mẫu công ty.</li>
+              <li>📽️ <strong>PowerPoint (.pptx):</strong> Biến ghi chú rời rạc hoặc ảnh chụp bảng họp thành bộ slide báo cáo gọn gàng.</li>
+              <li>📊 <strong>Excel &amp; PDF:</strong> Đối chiếu số liệu, xuất biểu mẫu kiểm tra, gộp/tách hồ sơ, đọc ảnh hóa đơn/giấy tờ.</li>
+              <li>✉️ <strong>Email &amp; Tra cứu:</strong> Soạn thông báo, tóm tắt tài liệu dài hàng chục trang trong vài giây.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Showcase 2: Teach Knowledge & Skills -->
+        <div class="showcase-row reverse">
+          <div class="showcase-body">
+            <span class="sec-tag">02 · Càng dùng càng chính xác theo chuẩn riêng</span>
+            <h3>Nạp tri thức &amp; dạy trợ lý bằng cách… thả file thẳng vào Zalo</h3>
+            <p>Để AI không trả lời chung chung hay làm lệch form, ZDesk có sẵn <strong>Kho Tri thức riêng</strong> (<code>TriThuc/</code> &amp; <code>MauBieu/</code>) nằm hoàn toàn trên máy bạn — nạp cực dễ bằng 3 cách:</p>
+            <ul class="check-list">
+              <li>💬 <strong>Cách 1 (Nhanh nhất — qua Zalo):</strong> Thả file mẫu Word/Excel/PPT, tài liệu quy trình, hoặc file <code>SKILL.md</code> vào khung chat Zalo rồi nhắn: <em>“Lưu làm mẫu chuẩn / Nhớ giúp mình quy tắc này”</em> — AI tự cất gọn vào máy và áp dụng cho mọi lần sau!</li>
+              <li>📁 <strong>Cách 2 (Kéo thả thư mục):</strong> Bỏ sẵn các mẫu biểu phòng ban vào thư mục <code>Documents/TroLyViec/MauBieu</code> và quy định vào <code>TriThuc</code>.</li>
+              <li>📦 <strong>Cách 3 (Gói tri thức 1 chạm .zip):</strong> Xuất hoặc nhập nguyên gói tri thức &amp; mẫu biểu (<code>.zip</code>) trong tab <strong>Tri thức &amp; Tiện ích</strong> để chia sẻ chuẩn nghiệp vụ cho đồng nghiệp mới trong 1 giây!</li>
+            </ul>
+          </div>
+          <div class="showcase-img">
+            <img src="assets/showcase_teach_knowledge.jpg" alt="Hướng dẫn thả file mẫu, quy trình và file SKILL vào Zalo để nạp tri thức riêng cho ZDesk" loading="lazy" />
+          </div>
+        </div>
+
+        <!-- Showcase 3: Built-in Support Agent -->
+        <div class="showcase-row">
+          <div class="showcase-img">
+            <img src="assets/showcase_support_agent.jpg" alt="Tab Hỗ trợ cài đặt trong ZDesk có bảng khám máy 6 mục và Trợ lý AI hướng dẫn từng bước" loading="lazy" />
+          </div>
+          <div class="showcase-body">
+            <span class="sec-tag">03 · Người không rành IT vẫn tự cài trơn tru</span>
+            <h3>Tab “Hỗ trợ” có sẵn Trợ lý AI khám máy &amp; cầm tay chỉ việc</h3>
+            <p>Bạn lo cài xong không biết bước nào lỗi hay sao nhắn Zalo bot chưa trả lời? Ngay trong ứng dụng ZDesk có sẵn <strong>tab Hỗ trợ</strong> với 1 phiên AI chuyên trách nắm toàn bộ hướng dẫn cài đặt:</p>
+            <ul class="check-list">
+              <li>🩺 <strong>Tự khám máy 6 điểm 1 chạm:</strong> Kiểm tra mạng tới Tổng đài, kênh thời gian thực, ghép nối Zalo, bộ máy AI, model đồng bộ và thư mục an toàn.</li>
+              <li>🤖 <strong>Hỏi gì đáp nấy bằng tiếng Việt đời thường:</strong> Bấm 1 câu hỏi gợi ý (<em>“Kiểm tra giúp mình máy đã cài xong hết chưa?”</em>) — trợ lý đọc đúng trạng thái máy bạn đang gặp và chỉ chính xác nút cần bấm.</li>
+              <li>🔄 <strong>Tự đồng bộ &amp; tự cập nhật:</strong> Model AI tự chuyển dự phòng khi cần; bản mới có nút cập nhật 1 chạm.</li>
+            </ul>
           </div>
         </div>
       </div>
@@ -330,49 +390,40 @@
     <section id="gap">
       <div class="container">
         <div class="sec-head">
-          <span class="sec-tag">Khoảng trống thật ngoài công sở</span>
-          <h2>Vì sao 90% dân văn phòng vẫn làm tay dù AI đã rất giỏi?</h2>
-          <p>Không phải vì bạn ngại đổi mới — mà vì các công cụ AI hiện tại được làm cho lập trình viên, không phải cho nhịp làm việc thật trên Zalo mỗi ngày.</p>
+          <span class="sec-tag">Lý do 90% dân văn phòng vẫn làm tay dù AI rất giỏi</span>
+          <h2>So sánh 3 cách làm việc ngoài công sở hiện nay</h2>
         </div>
 
         <div class="grid-3">
           <div class="cmp-card">
-            <span class="cmp-badge b-rose">Cách cũ · Làm thủ công</span>
-            <h3>Mất 1–2 tiếng/ngày cho việc lặp lại</h3>
+            <span class="cmp-badge b-rose">Làm thủ công</span>
+            <h3>Mất 1–2 tiếng/ngày việc lặp lại</h3>
             <ul class="cmp-list">
-              <li>❌ Tải hàng loạt file PDF, ảnh chụp từ nhóm Zalo về máy tính.</li>
-              <li>❌ Ngồi gõ lại từng mục sang Excel, chỉnh cột, căn trang A4 không bị cắt chữ.</li>
-              <li>❌ Xuất PDF rồi gửi ngược lại vào nhóm Zalo — dễ sai sót khi cuối tháng vội.</li>
+              <li>❌ Tải ảnh, Word, PDF từ nhóm Zalo về máy rồi tự gõ lại, định dạng lại.</li>
+              <li>❌ Cuối tuần / cuối tháng làm báo cáo dồn dễ sai sót, cắt chữ, nhầm số liệu.</li>
+              <li>❌ Đi ra ngoài gặp khách không có máy bên cạnh là phải chờ về công ty mới làm được.</li>
             </ul>
           </div>
 
           <div class="cmp-card">
-            <span class="cmp-badge b-amber">Cách nửa vời · ChatGPT Web / Học Agent</span>
-            <h3>Quá rối hoặc không chạm được vào file thật</h3>
+            <span class="cmp-badge b-amber">ChatGPT Web / Tự học AI Agent</span>
+            <h3>Hoặc quá kỹ thuật, hoặc không hiểu việc công ty</h3>
             <ul class="cmp-list">
-              <li>⚠️ Công cụ AI Agent mạnh (CLI, MCP, Workflow) toàn tiếng Anh kỹ thuật — không có thời gian học.</li>
-              <li>⚠️ ChatGPT web phải copy-paste qua lại, không tự lưu ngăn nắp vào thư mục máy tính.</li>
-              <li>⚠️ Lo ngại đẩy file nội bộ, bảng lương, hồ sơ công ty lên web công cộng.</li>
+              <li>⚠️ Công cụ AI Agent chuyên sâu bắt dùng Terminal, viết cấu hình, tốn hàng tuần học.</li>
+              <li>⚠️ ChatGPT web chỉ trả chữ rời rạc, mỗi lần mở lại phải giải thích lại quy định công ty từ đầu.</li>
+              <li>⚠️ Ngại đẩy hồ sơ, hợp đồng, bảng lương công ty lên dịch vụ web lưu trữ bên ngoài.</li>
             </ul>
           </div>
 
           <div class="cmp-card featured">
-            <span class="cmp-badge b-blue">Cách ZDesk · AI Agent ngay trong Zalo</span>
+            <span class="cmp-badge b-blue">ZDesk · AI Agent + Tri thức riêng trên Zalo</span>
             <h3>Sức mạnh của kỹ sư — độ dễ của Zalo</h3>
             <ul class="cmp-list">
-              <li>✅ <strong>Gửi thẳng file trên Zalo</strong> (dù đang ở ngoài đường hay trong cuộc họp).</li>
-              <li>✅ <strong>AI Agent chạy ngay trên máy tính của bạn</strong> — tự đọc file, tự tạo PDF/Excel chuẩn đẹp, tự lưu vào <code>TroLyViec</code>.</li>
-              <li>✅ <strong>Không lộ dữ liệu ra Cloud:</strong> trạm trung chuyển xóa sạch file tạm ngay sau khi giao xong.</li>
+              <li>✅ <strong>Không cần học AI:</strong> Biết nhắn tin Zalo là điều khiển được trợ lý làm Word, Slide, Excel, PDF, Ảnh.</li>
+              <li>✅ <strong>Càng dùng càng hiểu bạn:</strong> Có Kho Tri thức riêng (<code>TriThuc/</code> &amp; <code>MauBieu/</code>) nhớ chính xác chuẩn công ty.</li>
+              <li>✅ <strong>An toàn tuyệt đối:</strong> File xử lý cục bộ trên máy bạn, Relay tự xóa tệp tạm ngay sau khi giao xong.</li>
             </ul>
           </div>
-        </div>
-
-        <div class="insight-box">
-          <p>
-            <strong>Điểm khác biệt cốt lõi:</strong> Bạn không cần phải trở thành chuyên gia AI để dùng được AI Agent.
-            ZDesk đóng gói sẵn toàn bộ "động cơ" OpenCode AI bên trong 1 bộ cài tiếng Việt duy nhất và nối thẳng vào khung chat Zalo bạn mở 50 lần mỗi ngày.
-          </p>
-          <a class="btn btn-primary btn-sm" href="#demo">Xem chạy thử ngay ↓</a>
         </div>
       </div>
     </section>
@@ -382,18 +433,19 @@
       <div class="container">
         <div class="sec-head">
           <span class="sec-tag">Demo tương tác trực tiếp</span>
-          <h2>Nhìn tận mắt 1 việc 45 phút rút xuống còn 5 giây</h2>
-          <p>Bấm chọn từng tình huống công sở bên dưới để xem cách tin nhắn đi từ Zalo → Relay (không lưu file) → Máy tính cá nhân của bạn.</p>
+          <h2>Bấm thử 4 tình huống thực tế ngay trên Zalo</h2>
+          <p>Xem cách nạp tri thức bằng cách thả file vào Zalo, soạn Word/Slide từ ảnh chụp cuộc họp, làm biểu mẫu chuẩn form, và gọi bot trong nhóm.</p>
         </div>
         <div class="demo-wrap">
           <div class="scenario-tabs">
-            <button class="sc-btn active" onclick="runScenario('5s', this)">📋 Tạo phiếu Checklist 5S từ PDF</button>
-            <button class="sc-btn" onclick="runScenario('report', this)">📊 Hỏi đáp &amp; Lập báo cáo Excel</button>
+            <button class="sc-btn active" onclick="runScenario('teach', this)">🧠 Dạy AI &amp; Nạp tri thức qua Zalo</button>
+            <button class="sc-btn" onclick="runScenario('wordppt', this)">📝 Soạn Word &amp; Slide từ ảnh họp</button>
+            <button class="sc-btn" onclick="runScenario('5s', this)">📋 Tạo biểu mẫu PDF &amp; Excel 5S</button>
             <button class="sc-btn" onclick="runScenario('group', this)">👥 Gọi @ZDesk trong nhóm Zalo</button>
           </div>
           <div class="demo-banner" id="demo-banner">
-            <span>⏱️ So sánh thực tế: Làm thủ công 45–60 phút → ZDesk xử lý xong trong 5,5 giây</span>
-            <span>🔒 Vault Relay sau khi trả file: 0 file còn sót</span>
+            <span>🧠 Thả mẫu biểu &amp; quy trình vào Zalo 1 lần → AI nhớ mãi cho mọi lần sau</span>
+            <span>🔒 Lưu 100% cục bộ trong Documents/TroLyViec/TriThuc</span>
           </div>
           <div class="demo-grid">
             <div class="zalo-phone">
@@ -411,77 +463,18 @@
               <div class="pipe-title">Luồng xử lý phía sau (tự động 100%)</div>
               <div class="pipe-step" id="pipe-1">
                 <div class="pipe-head"><span>1. Zalo của bạn</span><span class="badge-st" id="st-1">Chờ</span></div>
-                <div class="pipe-desc" id="desc-1">Gửi tin nhắn hoặc đính kèm file PDF/Excel như chat bình thường.</div>
+                <div class="pipe-desc" id="desc-1">Gửi tin nhắn, ảnh chụp hoặc đính kèm file mẫu / tài liệu quy trình.</div>
               </div>
               <div class="pipe-step" id="pipe-2">
                 <div class="pipe-head"><span>2. Tổng đài Relay (Không lưu file)</span><span class="badge-st" id="st-2">Chờ</span></div>
-                <div class="pipe-desc" id="desc-2">Chuyển đúng tới máy tính của bạn, tự xóa sạch tệp tạm ngay sau khi gửi.</div>
+                <div class="pipe-desc" id="desc-2">Chuyển đúng tới máy tính chủ nhân, xóa sạch tệp tạm ngay sau khi giao.</div>
               </div>
               <div class="pipe-step" id="pipe-3">
-                <div class="pipe-head"><span>3. Máy tính của bạn (OpenCode AI)</span><span class="badge-st" id="st-3">Chờ</span></div>
-                <div class="pipe-desc" id="desc-3">Xử lý cục bộ trong thư mục TroLyViec, giữ trí nhớ hội thoại theo đoạn chat.</div>
+                <div class="pipe-head"><span>3. Máy tính bạn (OpenCode + TriThuc)</span><span class="badge-st" id="st-3">Chờ</span></div>
+                <div class="pipe-desc" id="desc-3">Đọc kho TriThuc &amp; MauBieu cục bộ, thực thi chính xác theo chuẩn riêng của bạn.</div>
               </div>
-              <button class="btn btn-outline btn-sm" onclick="replayScenario()">↻ Chạy lại mô phỏng</button>
+              <button class="btn btn-outline btn-sm" onclick="replayScenario()">↻ Chạy lại kịch bản này</button>
             </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Target roles -->
-    <section id="roles">
-      <div class="container">
-        <div class="sec-head">
-          <span class="sec-tag">Thiết kế cho công việc văn phòng Việt Nam</span>
-          <h2>Ai dùng ZDesk sẽ thấy "nhẹ đầu" ngay từ ngày đầu?</h2>
-          <p>Bất kỳ ai làm việc xoay quanh Zalo, PDF, Excel và những báo cáo định kỳ — mà không muốn tốn thời gian học công nghệ phức tạp.</p>
-        </div>
-        <div class="grid-3">
-          <div class="card">
-            <div class="icon-box">🗂️</div>
-            <h3>Hành chính · Nhân sự · Vận hành</h3>
-            <p>Gửi file PDF bộ ảnh tiêu chuẩn 5S, biểu mẫu, hồ sơ nhân sự qua Zalo → máy tính tự trích xuất bảng, xuất phiếu kiểm tra PDF A4 ngang + Excel 2 kỳ, hoặc gộp/tách PDF trong vài giây.</p>
-            <div class="time-pill">⚡ Tiết kiệm ~1,5 giờ mỗi đợt kiểm tra / báo cáo</div>
-          </div>
-          <div class="card">
-            <div class="icon-box">📊</div>
-            <h3>Kế toán · Kinh doanh · Quản lý</h3>
-            <p>Đang đi gặp khách hoặc họp ngoài văn phòng, chỉ cần gửi file số liệu thô lên Zalo và nhắn yêu cầu bằng tiếng Việt tự nhiên → nhận ngay file báo cáo Excel/PDF gửi lại Zalo.</p>
-            <div class="time-pill">⚡ Xử lý từ xa ngay trên máy tính tại công ty</div>
-          </div>
-          <div class="card">
-            <div class="icon-box">👥</div>
-            <h3>Trưởng nhóm · Điều phối dự án</h3>
-            <p>Mời Bot vào nhóm Zalo (phải bấm Đồng ý trên máy tính mới nối). Bot giữ im lặng khi mọi người trò chuyện, chỉ lên tiếng khi được nhắc <code>@Bot ZDesk ZD</code> và tự hiểu 15 tin nhắn gần nhất.</p>
-            <div class="time-pill">⚡ Biến tin nhắn rời rạc thành bảng đầu việc rõ ràng</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3 simple steps -->
-    <section id="how">
-      <div class="container">
-        <div class="sec-head">
-          <span class="sec-tag">Thiết lập 1 lần duy nhất</span>
-          <h2>3 bước trong 60 giây — ai cũng tự làm được</h2>
-          <p>Không phải tự tạo Bot Zalo, không cần thuê server, không cần mở màn hình đen gõ lệnh.</p>
-        </div>
-        <div class="grid-3">
-          <div class="card">
-            <div class="step-num">1</div>
-            <h3>Tải &amp; bấm Cài đặt</h3>
-            <p>Bộ cài Windows (<code>.exe</code>) và macOS (<code>.dmg</code>) đã đóng gói sẵn <strong>OpenCode AI</strong> và mô hình miễn phí mặc định. Mở lên là chạy, không cần cấu hình thêm.</p>
-          </div>
-          <div class="card">
-            <div class="step-num">2</div>
-            <h3>Quét QR mở Bot Zalo</h3>
-            <p>Dùng điện thoại quét mã QR trên màn hình ZDesk để mở <strong>Bot ZDesk ZD</strong>, rồi nhắn mã <code>KICHHOAT-XXXXXX</code>. Tổng đài sẽ ghép riêng tài khoản Zalo với máy tính của bạn.</p>
-          </div>
-          <div class="card">
-            <div class="step-num">3</div>
-            <h3>Cứ thế nhắn việc trên Zalo</h3>
-            <p>Từ giờ máy tính của bạn chạy êm dưới khay hệ thống. Cứ gửi file hoặc nhắn câu hỏi vào Zalo — có bản mới ZDesk cũng tự báo cập nhật 1 chạm.</p>
           </div>
         </div>
       </div>
@@ -492,7 +485,7 @@
       <div class="container">
         <div class="sec-head">
           <span class="sec-tag">Tải xuống miễn phí</span>
-          <h2>Cài ZDesk cho máy tính của bạn ngay hôm nay</h2>
+          <h2>Cài ZDesk trong 60 giây — đã bọc sẵn toàn bộ công cụ AI</h2>
           <p id="release-status">Đang kiểm tra phiên bản mới nhất từ GitHub Releases...</p>
         </div>
         <div class="grid-3">
@@ -531,32 +524,24 @@
       <div class="container">
         <div class="sec-head">
           <span class="sec-tag">Giải tỏa mọi băn khoăn</span>
-          <h2>Câu hỏi thường gặp của anh chị em văn phòng</h2>
+          <h2>Câu hỏi thường gặp trước khi cài đặt</h2>
         </div>
         <div class="faq-grid">
           <div class="faq-item">
-            <h3>Mình hoàn toàn mù công nghệ, có cài và dùng được không?</h3>
-            <p>Hoàn toàn được. Giao diện ZDesk 100% tiếng Việt đời thường, không có thuật ngữ lập trình hay màn hình dòng lệnh. Bạn chỉ cần cài file như cài Zalo PC rồi quét mã QR 1 lần là xong.</p>
+            <h3>Mình mù công nghệ, cài xong lỡ trục trặc thì hỏi ai?</h3>
+            <p>Mở ngay <strong>tab Hỗ trợ</strong> trong app ZDesk! Hệ thống tự khám sức khỏe 6 điểm trên máy bạn và có sẵn Trợ lý AI cầm tay chỉ từng bước bằng tiếng Việt dễ hiểu.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Làm sao nạp quy trình công ty hay kỹ năng riêng vào ZDesk?</h3>
+            <p>Cực dễ: thả thẳng file mẫu Word/Excel/PPT, file quy định hoặc <code>SKILL.md</code> vào khung chat Zalo rồi nhắn <em>“Lưu làm mẫu chuẩn / Nhớ quy tắc này”</em> — hoặc dùng nút <strong>Nhập gói tri thức (.zip)</strong> ngay trong app.</p>
           </div>
           <div class="faq-item">
             <h3>Máy tính công ty không có quyền Admin có cài được không?</h3>
-            <p>Có! Bản Windows dùng chế độ cài đặt <strong>Per-User</strong> nên không đòi mật khẩu Admin và tự kết nối ra ngoài bình thường qua Wi-Fi/tường lửa văn phòng.</p>
+            <p>Có! Bản Windows dùng chế độ cài <strong>Per-User</strong> nên không đòi mật khẩu Admin và tự kết nối qua Wi-Fi/tường lửa văn phòng bình thường.</p>
           </div>
           <div class="faq-item">
-            <h3>AI có lỡ xóa nhầm file quan trọng ngoài Desktop hay ổ D không?</h3>
-            <p>Không bao giờ. ZDesk khóa cứng phạm vi làm việc của AI bên trong duy nhất thư mục an toàn <code>Documents/TroLyViec</code> và tự động sao lưu 14 ngày trước khi ghi đè file.</p>
-          </div>
-          <div class="faq-item">
-            <h3>Tài liệu công ty gửi qua Zalo có bị lưu trên máy chủ lạ không?</h3>
-            <p>Trạm trung chuyển Relay chỉ là "ống dẫn" tạm thời để nối Zalo với máy tính của bạn. Tệp đính kèm được khóa riêng theo mã máy và <strong>xóa sạch ngay sau khi gửi xong</strong> (tối đa 15 phút).</p>
-          </div>
-          <div class="faq-item">
-            <h3>Nếu dùng 2 máy (máy công ty &amp; máy ở nhà) hoặc muốn ngắt kết nối?</h3>
-            <p>Khi bạn quét mã ghép nối sang máy mới, ZDesk tự động chuyển kết nối và gỡ khỏi máy cũ. Bất cứ lúc nào muốn dừng, chỉ cần nhắn <code>/ngatketnoi</code> trên Zalo hoặc bấm nút Ngắt kết nối trong app.</p>
-          </div>
-          <div class="faq-item">
-            <h3>Có phải trả phí duy trì AI hàng tháng không?</h3>
-            <p>ZDesk cấu hình sẵn nguồn mô hình AI miễn phí (tự đồng bộ và tự chuyển model dự phòng khi cần). Nếu công việc nặng hơn, bạn vẫn có thể dán API Key riêng của mình trong mục Cài đặt.</p>
+            <h3>Tài liệu nội bộ có bị lộ sang người dùng khác hoặc lưu trên mạng không?</h3>
+            <p>Không bao giờ. Kho <code>TriThuc/</code> và <code>MauBieu/</code> nằm 100% trên máy tính của bạn; Trạm trung chuyển Relay chỉ là ống dẫn và tự xóa sạch tệp tạm ngay khi chuyển xong.</p>
           </div>
         </div>
       </div>
@@ -566,8 +551,8 @@
     <section>
       <div class="container">
         <div class="cta-box">
-          <h2>Bớt 2 tiếng làm tay mỗi ngày — bắt đầu ngay từ khung chat Zalo</h2>
-          <p>Không cần đợi "rảnh rồi học AI Agent". Tải ZDesk về máy trong 60 giây và để trợ lý AI xử lý file ngay trên máy tính của bạn.</p>
+          <h2>Biến Zalo thành đội trợ lý am hiểu quy trình của chính bạn</h2>
+          <p>Không cần đợi “rảnh rồi học AI Agent”. Tải ZDesk trong 60 giây, mở tab Hỗ trợ nếu cần chỉ dẫn, và dạy trợ lý công việc đầu tiên ngay hôm nay.</p>
           <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px;">
             <a class="btn btn-white" href="#download">Tải ZDesk miễn phí ngay</a>
             <a class="btn btn-outline" style="background:transparent;color:#fff;border-color:rgba(255,255,255,0.4);" href="privacy.html">Xem Chính sách bảo mật</a>
@@ -579,7 +564,7 @@
 
   <footer>
     <div class="container foot-row">
-      <div><strong>ZDesk</strong> · Trợ lý AI làm việc qua Zalo, chạy cục bộ trên máy tính của bạn.</div>
+      <div><strong>ZDesk</strong> · Trợ lý AI Agent làm việc qua Zalo, chạy cục bộ &amp; tự học quy trình trên máy tính của bạn.</div>
       <div class="foot-links">
         <a href="privacy.html">Chính sách bảo mật &amp; Điều khoản</a>
         <a href="https://github.com/tanhaien/zdesk-releases/releases" target="_blank" rel="noopener">GitHub Releases</a>
@@ -590,31 +575,49 @@
 
   <script>
     const SCENARIOS = {
+      'teach': {
+        title: 'Bot ZDesk ZD',
+        sub: 'Đã ghép nối • Đang nạp vào Kho Tri thức riêng',
+        bannerLeft: '🧠 Thả mẫu biểu & quy trình vào Zalo 1 lần → AI nhớ chính xác cho mọi lần sau',
+        bannerRight: '🔒 Lưu 100% cục bộ trong TroLyViec/TriThuc & MauBieu',
+        steps: [
+          { delay: 200, pipe: 1, pipeText: 'Người dùng thả file mẫu Word + file quy trình công ty vào Zalo', msg: { who: 'me', text: 'Lưu 2 file này làm chuẩn phòng chị nhé! Từ sau soạn biên bản luôn dùng font Times New Roman, ghi rõ Người phụ trách + Deadline ở cuối.', files: [
+            { ext: 'DOCX', cls: 'ext-docx', name: 'Mau_Bien_Ban_Hop_Chuan.docx' },
+            { ext: 'MD', cls: 'ext-md', name: 'SKILL_Quy_Trinh_Hanh_Chinh.md' }
+          ] } },
+          { delay: 1000, pipe: 2, pipeText: 'Định tuyến an toàn tới đúng máy tính chủ nhân → bật trạng thái đang nhập...', msg: { who: 'bot', typing: true, text: 'Bot ZDesk ZD đang nhập...' } },
+          { delay: 1950, pipe: 3, pipeText: 'OpenCode cất Mau_Bien_Ban_Hop_Chuan.docx vào MauBieu/ và ghi quy tắc vào TriThuc/QUY_TAC_LAM_VIEC.md.' },
+          { delay: 3000, pipe: 4, pipeText: 'Hoàn tất nạp tri thức cục bộ & xóa tệp tạm trên Relay.', replaceTyping: true, msg: { who: 'bot', text: 'Mình đã lưu gọn trên máy tính của chị rồi nhé:\n\n- Mẫu chuẩn: MauBieu/Mau_Bien_Ban_Hop_Chuan.docx\n- Quy trình & kỹ năng: TriThuc/SKILL_Quy_Trinh_Hanh_Chinh.md\n- Quy tắc ghi nhớ: luôn dùng Times New Roman, cuối biên bản luôn có bảng Người phụ trách + Deadline.\n\nTừ lần sau chị chỉ cần gửi ghi chú họp là mình tự áp đúng chuẩn này ngay!' } }
+        ]
+      },
+      'wordppt': {
+        title: 'Bot ZDesk ZD',
+        sub: 'Đã ghép nối • Đang dùng Kho Tri thức phòng Hành chính',
+        bannerLeft: '📝 Từ 1 ảnh chụp bảng họp → tự sinh file Word biên bản đúng mẫu + Slide PowerPoint báo cáo',
+        bannerRight: '⚡ Xử lý cục bộ, tự lưu ngăn nắp vào TroLyViec/TraFile',
+        steps: [
+          { delay: 200, pipe: 1, pipeText: 'Nhận ảnh chụp bảng họp + yêu cầu ngắn trên Zalo', msg: { who: 'me', text: 'Lên giúp chị biên bản họp giao ban sáng nay theo đúng mẫu phòng mình, kèm 1 bộ slide tóm tắt 5 trang để chiều chị báo cáo sếp nhé.', file: { ext: 'JPG', cls: 'ext-md', name: 'Anh_Bang_Hop_Giao_Ban.jpg (1,4 MB)' } } },
+          { delay: 1000, pipe: 2, pipeText: 'Chuyển ảnh qua Vault khóa riêng theo mã máy → phát tín hiệu đang nhập...', msg: { who: 'bot', typing: true, text: 'Bot ZDesk ZD đang nhập...' } },
+          { delay: 1950, pipe: 3, pipeText: 'OpenCode đọc ảnh + nạp MauBieu/Mau_Bien_Ban_Hop_Chuan.docx + TriThuc/QUY_TAC_LAM_VIEC.md → xuất DOCX & PPTX.' },
+          { delay: 3200, pipe: 4, pipeText: 'Trả đủ file Word + PowerPoint về Zalo & xóa sạch tệp tạm trên Relay.', replaceTyping: true, msg: { who: 'bot', text: 'Xong rồi chị ơi! Mình đã soạn đúng font Times New Roman theo mẫu phòng mình (có đủ bảng Người phụ trách & Deadline) và làm sẵn bộ slide 5 trang tóm tắt cho buổi họp chiều:', files: [
+            { ext: 'DOCX', cls: 'ext-docx', name: 'Bien_Ban_Hop_Giao_Ban_2612.docx (48 KB)' },
+            { ext: 'PPTX', cls: 'ext-pptx', name: 'Bao_Cao_Giao_Ban_5Trang.pptx (312 KB)' }
+          ] } }
+        ]
+      },
       '5s': {
         title: 'Bot ZDesk ZD',
         sub: 'Đã ghép nối • Máy tính văn phòng (Online)',
-        bannerLeft: '⏱️ So sánh thực tế: Làm thủ công 45–60 phút → ZDesk xong trong 5,5 giây',
+        bannerLeft: '⏱️ So sánh thực tế: Làm tay 45–60 phút → ZDesk xử lý xong trong 5,5 giây',
         bannerRight: '🔒 Vault Relay sau khi trả file: 0 file còn sót',
         steps: [
           { delay: 200, pipe: 1, pipeText: 'Nhận tệp HD_ẢNH CHECK LIST 5S.pdf (1,01 MB) từ Zalo', msg: { who: 'me', text: 'Làm phiếu checklist 5S cơ sở HD giúp mình', file: { ext: 'PDF', cls: 'ext-pdf', name: 'HD_ẢNH CHECK LIST 5S.pdf (1,01 MB)' } } },
           { delay: 950, pipe: 2, pipeText: 'Xác thực đúng chủ máy → lưu Vault tạm → bật trạng thái đang nhập...', msg: { who: 'bot', typing: true, text: 'Bot ZDesk ZD đang nhập...' } },
-          { delay: 1900, pipe: 3, pipeText: 'OpenCode AI đọc PDF trong TroLyViec/NhanFile → xuất PDF A4 ngang + Excel 2 kỳ (01–15 & 16–31).' },
+          { delay: 1900, pipe: 3, pipeText: 'OpenCode AI đọc PDF + quy chuẩn 5S trong kho kỹ năng → xuất PDF A4 ngang + Excel 2 kỳ (01–15 & 16–31).' },
           { delay: 3200, pipe: 4, pipeText: 'Trả đủ 2 file về Zalo sau 5,5 giây & xóa sạch Vault (0 file còn sót).', replaceTyping: true, msg: { who: 'bot', text: 'Đã tạo xong bộ phiếu Checklist 5S cơ sở HD (7 nhóm, 49 mục tiêu chí, chia 2 kỳ 01–15 và 16–31, không cắt chữ) gồm bản PDF khổ A4 ngang và bản Excel.', files: [
             { ext: 'PDF', cls: 'ext-pdf', name: 'Phieu_Checklist_5S_HD_20261225.pdf (191 KB)' },
             { ext: 'XLSX', cls: 'ext-xlsx', name: 'Phieu_Checklist_5S_HD_20261225.xlsx (32 KB)' }
           ] } }
-        ]
-      },
-      'report': {
-        title: 'Bot ZDesk ZD',
-        sub: 'Đã ghép nối • OpenCode AI (Nhớ ngữ cảnh hội thoại)',
-        bannerLeft: '💬 Không cần học viết prompt kỹ thuật — nhắn tự nhiên như nhắn cho đồng nghiệp',
-        bannerRight: '⚡ Tự động chuyển model AI dự phòng nếu hết lượt',
-        steps: [
-          { delay: 200, pipe: 1, pipeText: 'Nhận câu hỏi tự nhiên trên Zalo từ Hoàng Yến', msg: { who: 'me', text: 'M làm được những gì? Làm được file báo cáo k?' } },
-          { delay: 800, pipe: 2, pipeText: 'Định tuyến qua kết nối WSS bảo mật tới đúng máy tính đã ghép nối.', msg: { who: 'bot', typing: true, text: 'Bot ZDesk ZD đang nhập...' } },
-          { delay: 1650, pipe: 3, pipeText: 'OpenCode AI nối tiếp phiên hội thoại, trả lời tiếng Việt thuần gọn gàng (không dính ký tự Markdown).' },
-          { delay: 2600, pipe: 4, pipeText: 'Gửi trả câu trả lời rõ ràng trên Zalo.', replaceTyping: true, msg: { who: 'bot', text: 'Mình làm được khá nhiều việc nha bạn Yến 😊\n\n📄 Xử lý file PDF: gộp file, tách trang, trích bảng biểu.\n📋 Tạo phiếu Checklist 5S: xuất PDF A4 ngang + Excel.\n📊 File báo cáo: có luôn! Gửi file số liệu vào, mình tổng hợp thành file Excel/PDF gửi lại qua Zalo ngay.' } }
         ]
       },
       'group': {
@@ -623,18 +626,18 @@
         bannerLeft: '👥 Bot giữ im lặng khi nhóm trò chuyện, chỉ phản hồi khi được gọi @Bot ZDesk ZD',
         bannerRight: '🛡️ Phải bấm "Đồng ý" trên máy tính thì nhóm mới kết nối được',
         steps: [
-          { delay: 200, pipe: 1, pipeText: 'Tin trò chuyện thường trong nhóm — Bot im lặng, chỉ đệm ngữ cảnh 15 tin gần nhất trong RAM.', msg: { who: 'me', text: 'Chị Lan: Tí nữa tổng hợp giúp chị lịch kiểm tra 5S tuần tới nhé cả nhà' } },
-          { delay: 1100, pipe: 1, pipeText: 'Phát hiện lệnh gọi @Bot ZDesk ZD trong nhóm!', msg: { who: 'me', text: 'Anh Minh: @Bot ZDesk ZD tổng hợp lịch kiểm tra từ các tin nhắn ở trên thành file Excel giúp anh' } },
+          { delay: 200, pipe: 1, pipeText: 'Tin trò chuyện thường trong nhóm — Bot im lặng, chỉ đệm ngữ cảnh 15 tin gần nhất trong RAM.', msg: { who: 'me', text: 'Chị Lan: Thứ 3 tuần tới cơ sở HD chốt lịch kiểm tra 5S, còn anh Hùng lo tổng hợp báo cáo doanh thu Q4 nhé cả nhà' } },
+          { delay: 1100, pipe: 1, pipeText: 'Phát hiện lệnh gọi @Bot ZDesk ZD trong nhóm!', msg: { who: 'me', text: 'Anh Minh: @Bot ZDesk ZD tổng hợp các đầu việc ở trên thành bảng phân công Excel và soạn sẵn email nhắc lịch giúp anh' } },
           { delay: 1800, pipe: 2, pipeText: 'Gửi kèm ngữ cảnh 15 tin nhắn gần nhất → đẩy xuống máy tính đã duyệt nhóm.', msg: { who: 'bot', typing: true, text: 'Bot ZDesk ZD đang nhập...' } },
-          { delay: 2700, pipe: 3, pipeText: 'OpenCode AI đọc thảo luận nhóm → lập bảng lịch Excel trong TroLyViec/TraFile.' },
-          { delay: 3700, pipe: 4, pipeText: 'Gửi file Excel vào thẳng nhóm và dọn sạch tệp tạm.', replaceTyping: true, msg: { who: 'bot', text: 'Mình đã tổng hợp lịch kiểm tra 5S từ thảo luận của nhóm thành bảng Excel gọn gàng bên dưới nhé!', files: [
-            { ext: 'XLSX', cls: 'ext-xlsx', name: 'Lich_Kiem_Tra_5S_Tuan_Toi.xlsx (18 KB)' }
+          { delay: 2700, pipe: 3, pipeText: 'OpenCode AI đọc thảo luận nhóm → lập bảng đầu việc Excel + soạn sẵn nội dung email nhắc lịch.' },
+          { delay: 3700, pipe: 4, pipeText: 'Gửi kết quả vào thẳng nhóm và dọn sạch tệp tạm.', replaceTyping: true, msg: { who: 'bot', text: 'Mình đã tổng hợp phân công từ thảo luận nhóm vào file Excel bên dưới và soạn sẵn mẫu email nhắc lịch:\n\nChủ đề: [Nhắc lịch] Kiểm tra 5S & Báo cáo Q4 tuần tới\n- Cơ sở HD: Kiểm tra 5S (Thứ 3)\n- Anh Hùng: Hoàn tất báo cáo doanh thu Q4', files: [
+            { ext: 'XLSX', cls: 'ext-xlsx', name: 'Bang_Phan_Cong_Tuan_Toi.xlsx (19 KB)' }
           ] } }
         ]
       }
     };
 
-    let currentScenario = '5s';
+    let currentScenario = 'teach';
     let timers = [];
 
     function clearTimers() { timers.forEach(clearTimeout); timers = []; }
@@ -741,7 +744,7 @@
       }
     }
 
-    runScenario('5s');
+    runScenario('teach');
     loadLatestRelease();
   </script>
 </body>
