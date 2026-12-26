@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZDesk — Trợ lý AI làm việc qua Zalo, xử lý ngay trên máy tính của bạn</title>
+  <meta name="description" content="Nhắn tin và gửi file PDF, Excel trên Zalo cho Bot ZDesk. Mọi xử lý chạy ngay trên máy tính của bạn bằng OpenCode AI, bảo mật tuyệt đối và tự trả file trong vài giây." />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --green: #059669;
+      --green-soft: #ecfdf5;
+      --zalo-bg: #e5effa;
+      --zalo-me: #d4e8ff;
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+
+    /* Nav */
+    header {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(255,255,255,0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 64px; gap: 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; }
+    .brand-badge {
+      width: 34px; height: 34px; border-radius: 10px;
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: #fff; display: grid; place-items: center; font-weight: 900; font-size: 18px;
+      box-shadow: 0 4px 12px rgba(37,99,235,0.28);
+    }
+    .nav-links { display: flex; align-items: center; gap: 22px; font-size: 14px; font-weight: 500; color: var(--muted); }
+    .nav-links a:hover { color: var(--primary); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 11px 20px; border-radius: 12px; font-weight: 600; font-size: 14px;
+      border: 1px solid transparent; cursor: pointer; transition: all .15s ease;
+    }
+    .btn-primary { background: var(--primary); color: #fff; box-shadow: 0 6px 18px rgba(37,99,235,0.22); }
+    .btn-primary:hover { background: var(--primary-hover); transform: translateY(-1px); }
+    .btn-outline { background: var(--surface); color: var(--text); border-color: var(--border); }
+    .btn-outline:hover { background: #f1f5f9; }
+    .btn-sm { padding: 8px 14px; font-size: 13px; border-radius: 10px; }
+
+    /* Hero */
+    .hero { padding: 68px 0 48px; text-align: center; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 14px; border-radius: 999px;
+      background: var(--primary-soft); color: var(--primary);
+      font-size: 13px; font-weight: 600; border: 1px solid #bfdbfe;
+      margin-bottom: 18px;
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); display: inline-block; }
+    .hero h1 {
+      font-size: clamp(30px, 5vw, 48px); line-height: 1.18; font-weight: 800;
+      letter-spacing: -0.025em; max-width: 820px; margin: 0 auto 18px;
+    }
+    .hero h1 span { color: var(--primary); }
+    .hero p {
+      font-size: clamp(16px, 2vw, 19px); color: var(--muted);
+      max-width: 680px; margin: 0 auto 28px;
+    }
+    .hero-cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-bottom: 30px; }
+    .trust-row {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 24px;
+      font-size: 13px; color: var(--muted); font-weight: 500;
+    }
+    .trust-row span { display: inline-flex; align-items: center; gap: 6px; }
+
+    /* Section */
+    section { padding: 52px 0; }
+    .sec-head { text-align: center; max-width: 680px; margin: 0 auto 36px; }
+    .sec-head h2 { font-size: clamp(24px, 3.2vw, 34px); font-weight: 800; margin-bottom: 10px; letter-spacing: -0.02em; }
+    .sec-head p { color: var(--muted); font-size: 15px; }
+
+    /* Interactive Demo */
+    .demo-wrap {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 22px; padding: 24px; box-shadow: 0 12px 36px rgba(15,23,42,0.06);
+    }
+    .scenario-tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; justify-content: center; }
+    .sc-btn {
+      padding: 10px 16px; border-radius: 12px; border: 1px solid var(--border);
+      background: #f8fafc; font-weight: 600; font-size: 13.5px; color: var(--muted);
+      cursor: pointer; transition: all .15s ease;
+    }
+    .sc-btn:hover { border-color: #93c5fd; color: var(--text); }
+    .sc-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); box-shadow: 0 4px 12px rgba(37,99,235,0.22); }
+
+    .demo-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 20px; align-items: stretch; }
+    @media (max-width: 840px) { .demo-grid { grid-template-columns: 1fr; } .nav-links { display: none; } }
+
+    .zalo-phone {
+      border: 1px solid #cbd5e1; border-radius: 18px; overflow: hidden;
+      display: flex; flex-direction: column; background: var(--zalo-bg); min-height: 410px;
+    }
+    .zalo-top {
+      background: #0068ff; color: #fff; padding: 13px 16px;
+      display: flex; align-items: center; justify-content: space-between; font-weight: 700; font-size: 14px;
+    }
+    .zalo-top small { font-weight: 400; opacity: 0.88; font-size: 12px; display: block; }
+    .zalo-msgs { flex: 1; padding: 16px; display: flex; flex-direction: column; gap: 10px; overflow-y: auto; max-height: 360px; }
+    .msg {
+      max-width: 85%; padding: 10px 13px; border-radius: 14px; font-size: 13.5px;
+      line-height: 1.5; white-space: pre-line; animation: pop .22s ease;
+      box-shadow: 0 1px 2px rgba(15,23,42,0.06);
+    }
+    .msg.me { align-self: flex-end; background: var(--zalo-me); color: #0f172a; border-bottom-right-radius: 4px; }
+    .msg.bot { align-self: flex-start; background: #fff; color: #0f172a; border-bottom-left-radius: 4px; }
+    .msg.typing { color: var(--muted); font-style: italic; }
+    .file-chip {
+      display: flex; align-items: center; gap: 10px; margin-top: 6px;
+      padding: 9px 11px; border-radius: 10px; background: #f8fafc; border: 1px solid #e2e8f0;
+      font-size: 12.5px; font-weight: 600; color: #0f172a;
+    }
+    .file-ext {
+      padding: 4px 7px; border-radius: 6px; font-size: 11px; font-weight: 800; color: #fff;
+    }
+    .ext-pdf { background: #dc2626; }
+    .ext-xlsx { background: #059669; }
+    @keyframes pop { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    .pipeline-box {
+      border: 1px solid var(--border); border-radius: 18px; padding: 18px;
+      background: #f8fafc; display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+    }
+    .pipe-title { font-size: 13px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .pipe-step {
+      background: #fff; border: 1px solid var(--border); border-radius: 14px;
+      padding: 13px 14px; transition: all .2s ease;
+    }
+    .pipe-step.active { border-color: var(--primary); background: var(--primary-soft); box-shadow: 0 4px 12px rgba(37,99,235,0.12); }
+    .pipe-step.done { border-color: #a7f3d0; background: var(--green-soft); }
+    .pipe-head { display: flex; align-items: center; justify-content: space-between; font-weight: 700; font-size: 14px; margin-bottom: 4px; }
+    .pipe-desc { font-size: 12.5px; color: var(--muted); }
+    .badge-st { font-size: 11px; padding: 2px 8px; border-radius: 999px; font-weight: 700; background: #e2e8f0; color: #475569; }
+    .pipe-step.active .badge-st { background: var(--primary); color: #fff; }
+    .pipe-step.done .badge-st { background: var(--green); color: #fff; }
+
+    /* Cards Grid */
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    @media (max-width: 840px) { .grid-3 { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 24px; display: flex; flex-direction: column; gap: 10px;
+      box-shadow: 0 4px 14px rgba(15,23,42,0.03);
+    }
+    .step-num {
+      width: 34px; height: 34px; border-radius: 10px; background: var(--primary-soft); color: var(--primary);
+      display: grid; place-items: center; font-weight: 800; font-size: 15px;
+    }
+    .card h3 { font-size: 17px; font-weight: 700; }
+    .card p { font-size: 14px; color: var(--muted); }
+
+    /* Download cards */
+    .dl-card { justify-content: space-between; }
+    .dl-meta { font-size: 12.5px; color: var(--muted); margin-bottom: 12px; }
+    .dl-version { font-size: 12px; font-weight: 700; color: var(--green); background: var(--green-soft); padding: 3px 9px; border-radius: 999px; display: inline-block; width: fit-content; }
+
+    /* Security highlights */
+    .sec-banner {
+      background: #0f172a; color: #f8fafc; border-radius: 22px; padding: 34px 28px;
+      display: grid; grid-template-columns: 1.2fr 1fr; gap: 24px; align-items: center;
+    }
+    @media (max-width: 840px) { .sec-banner { grid-template-columns: 1fr; } }
+    .sec-banner h2 { font-size: 26px; margin-bottom: 10px; }
+    .sec-banner p { color: #cbd5e1; font-size: 14.5px; }
+    .sec-list { list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 14px; color: #e2e8f0; }
+    .sec-list li { display: flex; align-items: flex-start; gap: 10px; }
+
+    footer {
+      border-top: 1px solid var(--border); padding: 28px 0 40px; margin-top: 32px;
+      font-size: 13.5px; color: var(--muted);
+    }
+    .foot-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; }
+    .foot-links { display: flex; gap: 18px; }
+    .foot-links a:hover { color: var(--primary); text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#">
+        <span class="brand-badge">Z</span>
+        <span>ZDesk</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#demo">Demo trực tiếp</a>
+        <a href="#how">Cách hoạt động</a>
+        <a href="#download">Tải ứng dụng</a>
+        <a href="privacy.html">Chính sách bảo mật</a>
+      </nav>
+      <a class="btn btn-primary btn-sm" href="#download">Tải ZDesk miễn phí</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <div class="pill"><span class="dot"></span> Hoạt động ngay trong Zalo · Xử lý 100% trên máy tính của bạn</div>
+        <h1>Nhắn Zalo là xong việc.<br /><span>File ở lại trên máy bạn.</span></h1>
+        <p>
+          ZDesk biến máy tính văn phòng của bạn thành trợ lý AI chạy bằng <strong>OpenCode</strong>.
+          Chỉ cần gửi PDF, Excel hay lời nhắn cho Bot Zalo — kết quả được xử lý cục bộ trong thư mục <code>TroLyViec</code> và trả ngay về Zalo sau vài giây.
+        </p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#download">Tải cho Windows &amp; macOS</a>
+          <a class="btn btn-outline" href="#demo">Chạy thử Demo tương tác ↓</a>
+          <a class="btn btn-outline" href="https://zalo.me/294951654735434289" target="_blank" rel="noopener">Mở Bot ZDesk trên Zalo ↗</a>
+        </div>
+        <div class="trust-row">
+          <span>🔒 Không lưu file vĩnh viễn trên Cloud</span>
+          <span>⚡ Bọc sẵn OpenCode, cài 1-click không cần gõ lệnh</span>
+          <span>🔄 Tự cập nhật có chữ ký số Ed25519</span>
+          <span>👥 Hỗ trợ cả chat 1-1 &amp; nhóm @ZDesk</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Demo -->
+    <section id="demo">
+      <div class="container">
+        <div class="sec-head">
+          <h2>Trải nghiệm luồng chạy thực tế</h2>
+          <p>Chọn 1 kịch bản bên dưới để xem cách tin nhắn đi từ Zalo → Trạm trung chuyển Relay (tự hủy file tạm) → Máy tính cá nhân của bạn.</p>
+        </div>
+        <div class="demo-wrap">
+          <div class="scenario-tabs">
+            <button class="sc-btn active" onclick="runScenario('5s', this)">📋 Tạo phiếu Checklist 5S từ PDF</button>
+            <button class="sc-btn" onclick="runScenario('report', this)">📊 Hỏi đáp &amp; Lập báo cáo Excel</button>
+            <button class="sc-btn" onclick="runScenario('group', this)">👥 Gọi @ZDesk trong nhóm Zalo</button>
+          </div>
+          <div class="demo-grid">
+            <div class="zalo-phone">
+              <div class="zalo-top">
+                <div>
+                  <span id="chat-title">Bot ZDesk ZD</span>
+                  <small id="chat-sub">Đã ghép nối với máy tính của bạn</small>
+                </div>
+                <span style="font-size:12px;opacity:.9;">Zalo</span>
+              </div>
+              <div class="zalo-msgs" id="zalo-msgs"></div>
+            </div>
+
+            <div class="pipeline-box">
+              <div class="pipe-title">Giám sát 3 chặng thời gian thực</div>
+              <div class="pipe-step" id="pipe-1">
+                <div class="pipe-head"><span>1. Zalo Bot Platform</span><span class="badge-st" id="st-1">Chờ</span></div>
+                <div class="pipe-desc" id="desc-1">Người dùng gửi tin nhắn hoặc đính kèm file PDF/Excel.</div>
+              </div>
+              <div class="pipe-step" id="pipe-2">
+                <div class="pipe-head"><span>2. Trạm trung chuyển Relay</span><span class="badge-st" id="st-2">Chờ</span></div>
+                <div class="pipe-desc" id="desc-2">Định tuyến đúng máy tính chủ nhân, Vault tự xóa sạch sau khi chuyển xong.</div>
+              </div>
+              <div class="pipe-step" id="pipe-3">
+                <div class="pipe-head"><span>3. Máy tính của bạn (OpenCode AI)</span><span class="badge-st" id="st-3">Chờ</span></div>
+                <div class="pipe-desc" id="desc-3">Xử lý cục bộ trong sandbox TroLyViec, giữ ngữ cảnh hội thoại theo đoạn chat.</div>
+              </div>
+              <button class="btn btn-outline btn-sm" onclick="replayScenario()">↻ Chạy lại kịch bản này</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section id="how">
+      <div class="container">
+        <div class="sec-head">
+          <h2>Bắt đầu trong 3 bước — không cần biết IT</h2>
+          <p>Toàn bộ người dùng dùng chung 1 con Bot Zalo duy nhất; máy tính của ai tự xử lý việc của người đó, tách biệt hoàn toàn.</p>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <div class="step-num">1</div>
+            <h3>Cài ZDesk 1-click</h3>
+            <p>Tải file <code>.exe</code> (Windows) hoặc <code>.dmg</code> (macOS). Bộ cài đã bọc sẵn <strong>OpenCode</strong> và cấu hình AI miễn phí mặc định, mở lên là sẵn sàng.</p>
+          </div>
+          <div class="card">
+            <div class="step-num">2</div>
+            <h3>Quét QR &amp; nhắn mã kích hoạt</h3>
+            <p>Dùng Zalo trên điện thoại quét mã QR hiển thị trên app để mở <strong>Bot ZDesk ZD</strong>, rồi nhắn mã <code>KICHHOAT-XXXXXX</code> 1 lần duy nhất.</p>
+          </div>
+          <div class="card">
+            <div class="step-num">3</div>
+            <h3>Giao việc ngay trên Zalo</h3>
+            <p>Gửi file PDF, Excel, ảnh hoặc hỏi đáp tự nhiên trên Zalo — ngay cả khi bạn đang ở ngoài đường, máy tính ở văn phòng vẫn xử lý và gửi trả kết quả.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Download -->
+    <section id="download">
+      <div class="container">
+        <div class="sec-head">
+          <h2>Tải ZDesk cho máy tính của bạn</h2>
+          <p id="release-status">Đang kiểm tra phiên bản phát hành mới nhất từ GitHub Releases...</p>
+        </div>
+        <div class="grid-3">
+          <div class="card dl-card">
+            <div>
+              <span class="dl-version" id="ver-win">v0.1.0</span>
+              <h3 style="margin-top:10px;">Windows 10 / 11 (64-bit)</h3>
+              <p class="dl-meta">Bộ cài NSIS Per-User (không cần quyền Admin). Đã bọc sẵn OpenCode &amp; uv (~120 MB).</p>
+            </div>
+            <a id="dl-win" class="btn btn-primary" href="https://github.com/tanhaien/zdesk-releases/releases" target="_blank" rel="noopener">Tải bản Windows (.exe)</a>
+          </div>
+
+          <div class="card dl-card">
+            <div>
+              <span class="dl-version" id="ver-arm">v0.1.0</span>
+              <h3 style="margin-top:10px;">macOS Apple Silicon</h3>
+              <p class="dl-meta">Cho Mac chip M1 / M2 / M3 / M4 (macOS 12 Monterey trở lên, khuyên dùng macOS 13+).</p>
+            </div>
+            <a id="dl-arm" class="btn btn-primary" href="https://github.com/tanhaien/zdesk-releases/releases" target="_blank" rel="noopener">Tải bản Mac M1–M4 (.dmg)</a>
+          </div>
+
+          <div class="card dl-card">
+            <div>
+              <span class="dl-version" id="ver-x64">v0.1.0</span>
+              <h3 style="margin-top:10px;">macOS Intel (x64)</h3>
+              <p class="dl-meta">Cho MacBook / iMac chip Intel (macOS 12 trở lên, dùng bản OpenCode baseline tương thích rộng).</p>
+            </div>
+            <a id="dl-x64" class="btn btn-outline" href="https://github.com/tanhaien/zdesk-releases/releases" target="_blank" rel="noopener">Tải bản Mac Intel (.dmg)</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Security -->
+    <section>
+      <div class="container">
+        <div class="sec-banner">
+          <div>
+            <h2>Thiết kế lấy quyền riêng tư làm gốc</h2>
+            <p>Khác với các dịch vụ AI đẩy toàn bộ dữ liệu công ty lên máy chủ bên thứ ba, ZDesk giữ tài liệu gốc và kết quả xử lý nằm gọn trên ổ cứng của bạn.</p>
+            <div style="margin-top:18px;">
+              <a class="btn btn-outline btn-sm" href="privacy.html">Đọc Chính sách bảo mật &amp; Điều khoản →</a>
+            </div>
+          </div>
+          <ul class="sec-list">
+            <li>✅ <strong>Sandbox thư mục riêng:</strong> AI chỉ được đọc/ghi trong <code>Documents/TroLyViec</code>, tự sao lưu 14 ngày trước khi ghi đè.</li>
+            <li>✅ <strong>Relay không lưu file:</strong> Tệp đính kèm chỉ đi qua tủ tạm có khóa theo từng máy và xóa ngay sau khi gửi xong (tối đa 15 phút).</li>
+            <li>✅ <strong>Kiểm soát nhóm chủ động:</strong> Phải bấm "Đồng ý" trên màn hình máy tính thì nhóm Zalo mới được liên kết.</li>
+            <li>✅ <strong>Ngắt kết nối 1 chạm:</strong> Gõ <code>/ngatketnoi</code> trên Zalo hoặc bấm nút trên Desktop để hủy liên kết 2 chiều tức thì.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container foot-row">
+      <div><strong>ZDesk</strong> · Trợ lý làm việc qua Zalo chạy cục bộ trên máy tính.</div>
+      <div class="foot-links">
+        <a href="privacy.html">Chính sách bảo mật</a>
+        <a href="https://github.com/tanhaien/zdesk-releases/releases" target="_blank" rel="noopener">GitHub Releases</a>
+        <a href="https://zalo.me/294951654735434289" target="_blank" rel="noopener">Bot ZDesk ZD</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const SCENARIOS = {
+      '5s': {
+        title: 'Bot ZDesk ZD',
+        sub: 'Đã ghép nối • Máy tính văn phòng (Online)',
+        steps: [
+          { delay: 200, pipe: 1, pipeText: 'Nhận tệp HD_ẢNH CHECK LIST 5S.pdf (1,01 MB) từ Zalo', msg: { who: 'me', text: 'Làm phiếu checklist 5S cơ sở HD giúp mình', file: { ext: 'PDF', cls: 'ext-pdf', name: 'HD_ẢNH CHECK LIST 5S.pdf (1,01 MB)' } } },
+          { delay: 950, pipe: 2, pipeText: 'Xác thực đúng chủ máy → lưu Vault tạm → phát hiệu ứng đang nhập...', msg: { who: 'bot', typing: true, text: 'Bot ZDesk ZD đang nhập...' } },
+          { delay: 1900, pipe: 3, pipeText: 'OpenCode CLI đọc PDF trong TroLyViec/NhanFile → xuất PDF A4 ngang + Excel 2 kỳ (01–15 & 16–31).' },
+          { delay: 3200, pipe: 4, pipeText: 'Trả file về Zalo trong 5,5 giây & xóa sạch Vault (0 file còn sót).', replaceTyping: true, msg: { who: 'bot', text: 'Đã tạo xong bộ phiếu Checklist 5S cơ sở HD (7 nhóm, 49 mục tiêu chí, chia 2 kỳ 01–15 và 16–31, không cắt chữ) gồm bản PDF khổ A4 ngang và bản Excel.', files: [
+            { ext: 'PDF', cls: 'ext-pdf', name: 'Phieu_Checklist_5S_HD_20261225.pdf (191 KB)' },
+            { ext: 'XLSX', cls: 'ext-xlsx', name: 'Phieu_Checklist_5S_HD_20261225.xlsx (32 KB)' }
+          ] } }
+        ]
+      },
+      'report': {
+        title: 'Bot ZDesk ZD',
+        sub: 'Đã ghép nối • OpenCode CLI (Giữ phiên hội thoại)',
+        steps: [
+          { delay: 200, pipe: 1, pipeText: 'Nhận câu hỏi từ Zalo của Hoàng Yến', msg: { who: 'me', text: 'M làm được những gì? Làm được file báo cáo k?' } },
+          { delay: 800, pipe: 2, pipeText: 'Chuyển yêu cầu qua WSS bảo mật tới đúng máy đã ghép nối.', msg: { who: 'bot', typing: true, text: 'Bot ZDesk ZD đang nhập...' } },
+          { delay: 1650, pipe: 3, pipeText: 'OpenCode CLI nối tiếp phiên (--session), tự chọn model khả dụng và lọc sạch Markdown cho Zalo.' },
+          { delay: 2600, pipe: 4, pipeText: 'Gửi trả câu trả lời văn bản thuần dễ đọc trên Zalo.', replaceTyping: true, msg: { who: 'bot', text: 'Mình làm được khá nhiều việc nha bạn Yến 😊\n\n📄 Xử lý file PDF: gộp file, tách trang, trích bảng biểu.\n📋 Tạo phiếu Checklist 5S: xuất PDF A4 ngang + Excel.\n📊 File báo cáo: có luôn! Gửi file số liệu vào, mình tổng hợp thành file Excel/PDF gửi lại qua Zalo ngay.' } }
+        ]
+      },
+      'group': {
+        title: 'Nhóm Hành Chính — Cơ sở HD',
+        sub: 'Đã liên kết máy tính • Bộ đệm 15 tin nhắn gần nhất',
+        steps: [
+          { delay: 200, pipe: 1, pipeText: 'Tin trò chuyện thường trong nhóm — Bot giữ im lặng, chỉ lưu ngữ cảnh 15 tin gần nhất.', msg: { who: 'me', text: 'Chị Lan: Tí nữa tổng hợp giúp chị lịch kiểm tra 5S tuần tới nhé cả nhà' } },
+          { delay: 1100, pipe: 1, pipeText: 'Phát hiện lệnh nhắc @Bot ZDesk ZD trong nhóm!', msg: { who: 'me', text: 'Anh Minh: @Bot ZDesk ZD tổng hợp lịch kiểm tra từ các tin nhắn ở trên thành file Excel giúp anh' } },
+          { delay: 1800, pipe: 2, pipeText: 'Đóng gói kèm 15 tin nhắn ngữ cảnh gần nhất → đẩy xuống máy đã duyệt nhóm.', msg: { who: 'bot', typing: true, text: 'Bot ZDesk ZD đang nhập...' } },
+          { delay: 2700, pipe: 3, pipeText: 'OpenCode đọc ngữ cảnh nhóm → tạo bảng lịch Excel trong TroLyViec/TraFile.' },
+          { delay: 3700, pipe: 4, pipeText: 'Gửi file Excel trực tiếp vào nhóm và dọn sạch tệp tạm.', replaceTyping: true, msg: { who: 'bot', text: 'Mình đã tổng hợp lịch kiểm tra 5S từ thảo luận của nhóm thành bảng Excel gọn gàng bên dưới nhé!', files: [
+            { ext: 'XLSX', cls: 'ext-xlsx', name: 'Lich_Kiem_Tra_5S_Tuan_Toi.xlsx (18 KB)' }
+          ] } }
+        ]
+      }
+    };
+
+    let currentScenario = '5s';
+    let timers = [];
+
+    function clearTimers() {
+      timers.forEach(clearTimeout);
+      timers = [];
+    }
+
+    function resetPipes() {
+      for (let i = 1; i <= 3; i++) {
+        const el = document.getElementById('pipe-' + i);
+        el.classList.remove('active', 'done');
+        document.getElementById('st-' + i).textContent = 'Chờ';
+      }
+    }
+
+    function setPipe(step, text) {
+      for (let i = 1; i <= 3; i++) {
+        const el = document.getElementById('pipe-' + i);
+        const st = document.getElementById('st-' + i);
+        el.classList.remove('active', 'done');
+        if (step > 3) {
+          el.classList.add('done');
+          st.textContent = 'Hoàn tất';
+        } else if (i < step) {
+          el.classList.add('done');
+          st.textContent = 'Xong';
+        } else if (i === step) {
+          el.classList.add('active');
+          st.textContent = 'Đang chạy';
+          if (text) document.getElementById('desc-' + i).textContent = text;
+        } else {
+          st.textContent = 'Chờ';
+        }
+      }
+      if (step === 4 && text) {
+        document.getElementById('desc-2').textContent = text;
+      }
+    }
+
+    function appendMsg(m, replaceTyping) {
+      const box = document.getElementById('zalo-msgs');
+      if (replaceTyping) {
+        const prev = box.querySelector('.msg.typing');
+        if (prev) prev.remove();
+      }
+      const div = document.createElement('div');
+      div.className = 'msg ' + m.who + (m.typing ? ' typing' : '');
+      div.textContent = m.text;
+      if (m.file) {
+        const fc = document.createElement('div');
+        fc.className = 'file-chip';
+        fc.innerHTML = `<span class="file-ext ${m.file.cls}">${m.file.ext}</span><span>${m.file.name}</span>`;
+        div.appendChild(fc);
+      }
+      if (m.files) {
+        m.files.forEach(f => {
+          const fc = document.createElement('div');
+          fc.className = 'file-chip';
+          fc.innerHTML = `<span class="file-ext ${f.cls}">${f.ext}</span><span>${f.name}</span>`;
+          div.appendChild(fc);
+        });
+      }
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function runScenario(key, btnEl) {
+      currentScenario = key;
+      if (btnEl) {
+        document.querySelectorAll('.sc-btn').forEach(b => b.classList.remove('active'));
+        btnEl.classList.add('active');
+      }
+      clearTimers();
+      resetPipes();
+      const sc = SCENARIOS[key];
+      document.getElementById('chat-title').textContent = sc.title;
+      document.getElementById('chat-sub').textContent = sc.sub;
+      document.getElementById('zalo-msgs').innerHTML = '';
+
+      sc.steps.forEach(s => {
+        const t = setTimeout(() => {
+          if (s.pipe) setPipe(s.pipe, s.pipeText);
+          if (s.msg) appendMsg(s.msg, s.replaceTyping);
+        }, s.delay);
+        timers.push(t);
+      });
+    }
+
+    function replayScenario() { runScenario(currentScenario); }
+
+    // Fetch latest release assets from public GitHub Releases
+    async function loadLatestRelease() {
+      const statusEl = document.getElementById('release-status');
+      try {
+        const res = await fetch('https://api.github.com/repos/tanhaien/zdesk-releases/releases/latest');
+        if (!res.ok) throw new Error('no release yet');
+        const rel = await res.json();
+        const tag = rel.tag_name || 'v0.1.0';
+        const assets = rel.assets || [];
+        const win = assets.find(a => a.name.endsWith('.exe'));
+        const arm = assets.find(a => a.name.endsWith('.dmg') && a.name.includes('aarch64'));
+        const x64 = assets.find(a => a.name.endsWith('.dmg') && a.name.includes('x64'));
+        document.getElementById('ver-win').textContent = tag;
+        document.getElementById('ver-arm').textContent = tag;
+        document.getElementById('ver-x64').textContent = tag;
+        if (win) document.getElementById('dl-win').href = win.browser_download_url;
+        if (arm) document.getElementById('dl-arm').href = arm.browser_download_url;
+        if (x64) document.getElementById('dl-x64').href = x64.browser_download_url;
+        statusEl.textContent = `Phiên bản mới nhất: ${tag} — Đã ký chữ ký cập nhật tự động (Ed25519).`;
+      } catch {
+        statusEl.textContent = 'Bản Beta v0.1.0 sẵn sàng — bộ cài chính thức sẽ tự động xuất hiện ngay khi phát hành tag đầu tiên trên GitHub Releases.';
+      }
+    }
+
+    runScenario('5s');
+    loadLatestRelease();
+  </script>
+</body>
+</html>

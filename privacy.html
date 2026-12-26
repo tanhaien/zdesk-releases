@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chính sách bảo mật &amp; Điều khoản sử dụng — ZDesk</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #f8fafc; color: #0f172a; line-height: 1.7; margin: 0; padding: 36px 20px;
+    }
+    .doc {
+      max-width: 780px; margin: 0 auto; background: #fff; border: 1px solid #e2e8f0;
+      border-radius: 18px; padding: 36px 32px; box-shadow: 0 8px 24px rgba(15,23,42,0.04);
+    }
+    h1 { font-size: 26px; margin-bottom: 6px; }
+    h2 { font-size: 18px; margin-top: 26px; margin-bottom: 8px; color: #1d4ed8; }
+    p, li { font-size: 14.5px; color: #334155; }
+    ul { padding-left: 20px; }
+    a { color: #2563eb; text-decoration: none; font-weight: 600; }
+    a:hover { text-decoration: underline; }
+    .meta { font-size: 13px; color: #64748b; margin-bottom: 24px; }
+    .divider { border: none; border-top: 1px solid #e2e8f0; margin: 28px 0; }
+  </style>
+</head>
+<body>
+  <div class="doc">
+    <p><a href="index.html">← Quay lại trang chủ ZDesk</a></p>
+    <h1>Chính sách Bảo mật &amp; Điều khoản Sử dụng (Privacy Policy &amp; Terms)</h1>
+    <div class="meta">Cập nhật lần cuối: 26/12/2026 · Áp dụng cho ứng dụng ZDesk Desktop (Windows / macOS / Linux) và ZDesk Relay</div>
+
+    <h2>1. Nguyên tắc lưu trữ cục bộ (Local-First)</h2>
+    <p>ZDesk được thiết kế để mọi tác vụ xử lý tài liệu (PDF, Excel, Word, hình ảnh) chạy trực tiếp trên máy tính của người dùng. Trợ lý AI chỉ hoạt động bên trong thư mục làm việc an toàn (mặc định là <code>Documents/TroLyViec</code>) do bạn chỉ định.</p>
+
+    <h2>2. Dữ liệu đi qua trạm trung chuyển (ZDesk Relay)</h2>
+    <ul>
+      <li><strong>Thông tin ghép nối:</strong> ZDesk Relay chỉ lưu mã định danh thiết bị (<code>device_id</code>), mã băm SHA-256 của khóa xác thực (<code>token_hash</code>) và danh sách liên kết giữa <code>zalo_chat_id</code> với thiết bị tương ứng để định tuyến tin nhắn chính xác.</li>
+      <li><strong>Tệp đính kèm tạm thời (Vault):</strong> Tệp gửi qua Zalo chỉ được lưu tạm trong bộ nhớ đệm có khóa riêng cho từng thiết bị và <strong>tự động xóa ngay sau khi chuyển xong</strong> (hoặc tự hủy tối đa sau 15 phút). ZDesk không lưu trữ vĩnh viễn hay khai thác nội dung tài liệu của người dùng.</li>
+      <li><strong>Ngữ cảnh nhóm:</strong> Đối với nhóm Zalo đã được chủ máy tính bấm "Đồng ý" liên kết, Relay chỉ giữ tối đa 15 tin nhắn văn bản gần nhất trong RAM để phục vụ ngữ cảnh khi được nhắc <code>@ZDesk</code>, không ghi xuống cơ sở dữ liệu lâu dài.</li>
+    </ul>
+
+    <h2>3. Quyền truy cập &amp; kiểm soát của người dùng</h2>
+    <ul>
+      <li>Khóa xác thực thiết bị và API Key dự phòng (nếu có) được lưu cục bộ bằng Windows DPAPI (trên Windows) hoặc tệp giới hạn quyền chủ sở hữu <code>0600</code> (trên macOS/Linux).</li>
+      <li>Người dùng có thể ngắt kết nối bất kỳ lúc nào bằng cách nhắn <code>/ngatketnoi</code> trên Zalo hoặc bấm nút <strong>Ngắt kết nối Zalo</strong> trong ứng dụng ZDesk Desktop.</li>
+      <li>Khi sử dụng mô hình AI đám mây thông qua OpenCode hoặc API Key cá nhân, nội dung câu hỏi sẽ được gửi trực tiếp từ máy tính của bạn đến nhà cung cấp mô hình AI tương ứng theo chính sách của nhà cung cấp đó.</li>
+    </ul>
+
+    <h2>4. Điều khoản sử dụng</h2>
+    <p>Ứng dụng được cung cấp theo hiện trạng để hỗ trợ công việc văn phòng. Người dùng chịu trách nhiệm đối với các tệp tin và yêu cầu gửi qua tài khoản Zalo của mình, cũng như kiểm tra lại kết quả trước khi sử dụng cho mục đích pháp lý hoặc tài chính quan trọng.</p>
+
+    <hr class="divider" />
+
+    <h2>English Summary (for Microsoft Store &amp; Package Managers)</h2>
+    <p>ZDesk is a local-first desktop assistant connected to Zalo. All document processing runs locally inside the user-selected sandbox directory (<code>Documents/TroLyViec</code>). The ZDesk Relay server stores only hashed device tokens and chat-to-device routing mappings; transient file attachments are deleted immediately after delivery (maximum 15-minute TTL). Users may disconnect at any time via <code>/ngatketnoi</code> in Zalo or the in-app Disconnect button. Contact / support issues can be submitted via <a href="https://github.com/tanhaien/zdesk-releases/issues">GitHub Issues</a>.</p>
+  </div>
+</body>
+</html>
